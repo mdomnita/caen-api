@@ -10,7 +10,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import requests
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.exc import OperationalError
 
 from routers.company_database import SessionLocal, init_postgres
@@ -184,20 +184,34 @@ def geocode_companies(
 ) -> GeocodeStats:
     init_postgres()
 
+    with SessionLocal() as session:
+        statuses = _pending_statuses(retry_failed)
+        count_stmt = select(func.count()).select_from(Company).where(Company.id > 0)
+        if statuses is None:
+            count_stmt = count_stmt.where(Company.geocode_status.is_(None))
+        else:
+            count_stmt = count_stmt.where(Company.geocode_status.in_(statuses))
+        pending_total = session.scalar(count_stmt) or 0
+    total = pending_total if limit is None else min(pending_total, max(0, limit))
+    print(f"Total de procesat: {total} (eligibile: {pending_total})", flush=True)
+
     provider = ArcGisProvider(use_proxy=use_proxy)
     stats = GeocodeStats()
     last_id = 0
-
+    start_time = time.perf_counter()
     with ThreadPoolExecutor(max_workers=workers) as executor:
         while limit is None or stats.processed < limit:
             remaining = None if limit is None else limit - stats.processed
             fetch_size = batch_size if remaining is None else min(batch_size, remaining)
 
+            batch_start = time.perf_counter()
+
             attempt = 0
             while True:
                 try:
                     result = _process_batch(
-                        fetch_size, last_id, retry_failed, dry_run, executor, provider, sleep,
+                        fetch_size, last_id, retry_failed, dry_run,
+                        executor, provider, sleep,
                     )
                     break
                 except OperationalError as exc:
@@ -206,23 +220,33 @@ def geocode_companies(
                     attempt += 1
                     delay = COMMIT_RETRY_BASE_DELAY * (2 ** (attempt - 1)) + random.uniform(0, 0.5)
                     print(
-                        f"Eroare tranzitorie la commit (probabil deadlock), reincerc "
-                        f"batch-ul ({attempt}/{MAX_COMMIT_RETRIES}) dupa {delay:.1f}s: {exc}"
+                        f"Eroare tranzitorie la commit, reincerc "
+                        f"batch-ul ({attempt}/{MAX_COMMIT_RETRIES}) "
+                        f"dupa {delay:.1f}s: {exc}"
                     )
                     time.sleep(delay)
 
             if result is None:
                 break
 
+            batch_duration = time.perf_counter() - batch_start
+
             last_id, batch_stats = result
             stats.merge(batch_stats)
 
-            print(
-                f"Progres: {stats.processed} procesate "
-                f"({stats.ok} ok, {stats.not_found} negasite, "
-                f"{stats.no_address} fara adresa, {stats.error} erori)"
-            )
+            elapsed = time.perf_counter() - start_time
+            batch_speed = batch_stats.processed / batch_duration if batch_duration > 0 else 0
+            avg_speed = stats.processed / elapsed if elapsed > 0 else 0
 
+            timestamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
+
+            print(
+                f"[{timestamp}] Progres: {stats.processed}/{total} procesate "
+                f"({stats.ok} ok, {stats.not_found} negasite, "
+                f"{stats.no_address} fara adresa, {stats.error} erori) "
+                f"| Batch: {batch_duration:.1f}s ({batch_speed:.1f}/s) "
+                f"| Total: {elapsed:.1f}s ({avg_speed:.1f}/s)"
+            )
     return stats
 
 
