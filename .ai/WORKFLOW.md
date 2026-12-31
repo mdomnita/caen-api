@@ -13,8 +13,8 @@ change; use enough detail for cross-component, API, schema, pipeline, or data-in
    |---|---|
    | General development | `PROJECT.md`, `CONVENTIONS.md` |
    | API or request/response behavior | `API.md`, `ARCHITECTURE.md`, `CONVENTIONS.md` |
-   | Database access, models, schema, or queries | `DATABASE.md`, `ARCHITECTURE.md` |
-   | Data acquisition, transformation, import, or refresh | `DATA_PIPELINE.md`, `DATABASE.md` |
+   | Database access, models, schema, or queries | `DATABASE.md`, `schemas/sqlite.json`, `schemas/postgresql.json`, `ARCHITECTURE.md` |
+| Data acquisition, transformation, import, or refresh | `DATA_PIPELINE.md`, `pipelines.json`, `DATABASE.md`, relevant schema catalog(s) |
    | Architectural behavior or trade-offs | `ARCHITECTURE.md`, `DECISIONS.md` |
 
 3. Inspect the implementation files and nearby tests. Documentation is a guide, not proof of
@@ -35,8 +35,18 @@ the repository rules.
 
 ## Database and data-pipeline precautions
 
+- Before modifying a data acquisition, transformation, import, or refresh script, consult
+  `DATA_PIPELINE.md`, `pipelines.json`, `DATABASE.md`, and the relevant runtime schema catalog(s).
+  Identify the operational impact and target database/tables before editing. For potentially
+  destructive operations, explicitly explain what data is affected, whether existing data is
+  preserved, whether the application remains available, and how failure and recovery are handled.
 - Identify whether the change affects SQLite reference data, PostgreSQL company data, a separate
   source database, or more than one. Keep their access paths and lifecycle distinct.
+- For database-related code, consult `DATABASE.md` and both schema catalogs
+  (`schemas/sqlite.json`, `schemas/postgresql.json`); inspect the relevant objects in each without
+  requiring a full-schema review for unrelated tasks. Verify the current target database schema
+  before proposing structural changes; the JSON catalogs are snapshots, so refresh or query the
+  actual target when they may be stale.
 - Inspect the relevant models, source DDL, queries, and actual target schema before proposing
   schema or database-access changes. Consider row volume, query cost, lock duration, execution time,
   and compatibility with existing data.

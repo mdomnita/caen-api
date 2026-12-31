@@ -1,0 +1,2592 @@
+{
+  "format_version": "1.0",
+  "metadata": {
+    "engine": "sqlite",
+    "inspection_mode": "runtime",
+    "generated_at_utc": "2026-12-31T08:43:27+00:00",
+    "configured_by": "SQLITE_DB",
+    "configured_database": "caen.db",
+    "other_sqlite_files_not_exported": [
+      {
+        "database_name": "caen_spatial.db",
+        "inspection_status": "not_selected",
+        "reason": "Not the configured database; pass --sqlite explicitly to export its schema."
+      }
+    ],
+    "limitations": [
+      "Only SQLite schema metadata was read; no application rows were queried.",
+      "SQLite foreign-key declarations are reported separately from the connection-level enforcement setting.",
+      "Generated/check expressions are exposed as declared SQL where SQLite metadata does not normalize them."
+    ]
+  },
+  "databases": [
+    {
+      "metadata": {
+        "engine": "sqlite",
+        "database_name": "caen.db",
+        "location": "caen.db",
+        "source": "runtime introspection",
+        "sqlite_version": "3.53.4",
+        "encoding": "UTF-8",
+        "page_size": 4096,
+        "journal_mode": "wal",
+        "user_version": 0,
+        "application_id": 0,
+        "foreign_keys_enabled_for_inspection_connection": false
+      },
+      "objects": [
+        {
+          "schema": null,
+          "name": "api_daily_stats",
+          "type": "table",
+          "columns": [
+            {
+              "name": "logged_date",
+              "type": "TEXT",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 1,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "method",
+              "type": "TEXT",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 2,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "path",
+              "type": "TEXT",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 3,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "status_code",
+              "type": "INTEGER",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 4,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "request_count",
+              "type": "INTEGER",
+              "nullable": false,
+              "default": "0",
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "authenticated_count",
+              "type": "INTEGER",
+              "nullable": false,
+              "default": "0",
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "total_duration_ms",
+              "type": "REAL",
+              "nullable": false,
+              "default": "0",
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "min_duration_ms",
+              "type": "REAL",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "max_duration_ms",
+              "type": "REAL",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "last_logged_at",
+              "type": "TEXT",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            }
+          ],
+          "primary_key": [
+            {
+              "column": "logged_date",
+              "position": 1
+            },
+            {
+              "column": "method",
+              "position": 2
+            },
+            {
+              "column": "path",
+              "position": 3
+            },
+            {
+              "column": "status_code",
+              "position": 4
+            }
+          ],
+          "foreign_keys": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "indexes": [
+            {
+              "name": "sqlite_autoindex_api_daily_stats_1",
+              "unique": true,
+              "origin": "pk",
+              "partial": false,
+              "terms": [
+                {
+                  "position": 0,
+                  "column": "logged_date",
+                  "descending": false,
+                  "collation": "BINARY"
+                },
+                {
+                  "position": 1,
+                  "column": "method",
+                  "descending": false,
+                  "collation": "BINARY"
+                },
+                {
+                  "position": 2,
+                  "column": "path",
+                  "descending": false,
+                  "collation": "BINARY"
+                },
+                {
+                  "position": 3,
+                  "column": "status_code",
+                  "descending": false,
+                  "collation": "BINARY"
+                }
+              ],
+              "definition_sql": null
+            }
+          ],
+          "triggers": [],
+          "autoincrement": false,
+          "definition_sql": "CREATE TABLE api_daily_stats (\n                logged_date          TEXT NOT NULL,\n                method               TEXT NOT NULL,\n                path                 TEXT NOT NULL,\n                status_code          INTEGER NOT NULL,\n                request_count        INTEGER NOT NULL DEFAULT 0,\n                authenticated_count  INTEGER NOT NULL DEFAULT 0,\n                total_duration_ms    REAL NOT NULL DEFAULT 0,\n                min_duration_ms      REAL NOT NULL,\n                max_duration_ms      REAL NOT NULL,\n                last_logged_at       TEXT NOT NULL,\n                PRIMARY KEY (logged_date, method, path, status_code)\n            )"
+        },
+        {
+          "schema": null,
+          "name": "api_ip_request_counts",
+          "type": "table",
+          "columns": [
+            {
+              "name": "client_ip",
+              "type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 1,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "request_count",
+              "type": "INTEGER",
+              "nullable": false,
+              "default": "0",
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            }
+          ],
+          "primary_key": [
+            {
+              "column": "client_ip",
+              "position": 1
+            }
+          ],
+          "foreign_keys": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "indexes": [
+            {
+              "name": "sqlite_autoindex_api_ip_request_counts_1",
+              "unique": true,
+              "origin": "pk",
+              "partial": false,
+              "terms": [
+                {
+                  "position": 0,
+                  "column": "client_ip",
+                  "descending": false,
+                  "collation": "BINARY"
+                }
+              ],
+              "definition_sql": null
+            }
+          ],
+          "triggers": [],
+          "autoincrement": false,
+          "definition_sql": "CREATE TABLE api_ip_request_counts (\n                client_ip     TEXT PRIMARY KEY,\n                request_count INTEGER NOT NULL DEFAULT 0\n            )"
+        },
+        {
+          "schema": null,
+          "name": "api_keys",
+          "type": "table",
+          "columns": [
+            {
+              "name": "id",
+              "type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 1,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "key_hash",
+              "type": "TEXT",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "name",
+              "type": "TEXT",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "created_at",
+              "type": "TEXT",
+              "nullable": false,
+              "default": "strftime('%Y-%m-%dT%H:%M:%S', 'now')",
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "is_active",
+              "type": "INTEGER",
+              "nullable": false,
+              "default": "1",
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            }
+          ],
+          "primary_key": [
+            {
+              "column": "id",
+              "position": 1
+            }
+          ],
+          "foreign_keys": [],
+          "unique_constraints": [
+            {
+              "name": "sqlite_autoindex_api_keys_1",
+              "columns": [
+                "key_hash"
+              ]
+            }
+          ],
+          "check_constraints": [],
+          "indexes": [
+            {
+              "name": "sqlite_autoindex_api_keys_1",
+              "unique": true,
+              "origin": "u",
+              "partial": false,
+              "terms": [
+                {
+                  "position": 0,
+                  "column": "key_hash",
+                  "descending": false,
+                  "collation": "BINARY"
+                }
+              ],
+              "definition_sql": null
+            }
+          ],
+          "triggers": [],
+          "autoincrement": true,
+          "definition_sql": "CREATE TABLE api_keys (\n            id         INTEGER PRIMARY KEY AUTOINCREMENT,\n            key_hash   TEXT    NOT NULL UNIQUE,\n            name       TEXT    NOT NULL,\n            created_at TEXT    NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%S', 'now')),\n            is_active  INTEGER NOT NULL DEFAULT 1\n        )"
+        },
+        {
+          "schema": null,
+          "name": "api_recent_requests",
+          "type": "table",
+          "columns": [
+            {
+              "name": "id",
+              "type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 1,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "logged_at",
+              "type": "TEXT",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "method",
+              "type": "TEXT",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "route_template",
+              "type": "TEXT",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "status_code",
+              "type": "INTEGER",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            }
+          ],
+          "primary_key": [
+            {
+              "column": "id",
+              "position": 1
+            }
+          ],
+          "foreign_keys": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "indexes": [],
+          "triggers": [],
+          "autoincrement": true,
+          "definition_sql": "CREATE TABLE api_recent_requests (\n                id             INTEGER PRIMARY KEY AUTOINCREMENT,\n                logged_at      TEXT NOT NULL,\n                method         TEXT NOT NULL,\n                route_template TEXT NOT NULL,\n                status_code    INTEGER NOT NULL\n            )"
+        },
+        {
+          "schema": null,
+          "name": "api_request_logs",
+          "type": "table",
+          "columns": [
+            {
+              "name": "id",
+              "type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 1,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "logged_at",
+              "type": "TEXT",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "logged_date",
+              "type": "TEXT",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "method",
+              "type": "TEXT",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "path",
+              "type": "TEXT",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "query_string",
+              "type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "status_code",
+              "type": "INTEGER",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "duration_ms",
+              "type": "REAL",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "client_ip",
+              "type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "is_authenticated",
+              "type": "INTEGER",
+              "nullable": false,
+              "default": "0",
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "api_key_hash",
+              "type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            }
+          ],
+          "primary_key": [
+            {
+              "column": "id",
+              "position": 1
+            }
+          ],
+          "foreign_keys": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "indexes": [
+            {
+              "name": "idx_api_request_logs_path_date",
+              "unique": false,
+              "origin": "c",
+              "partial": false,
+              "terms": [
+                {
+                  "position": 0,
+                  "column": "path",
+                  "descending": false,
+                  "collation": "BINARY"
+                },
+                {
+                  "position": 1,
+                  "column": "logged_date",
+                  "descending": false,
+                  "collation": "BINARY"
+                }
+              ],
+              "definition_sql": "CREATE INDEX idx_api_request_logs_path_date\n                ON api_request_logs(path, logged_date)"
+            },
+            {
+              "name": "idx_api_request_logs_logged_date",
+              "unique": false,
+              "origin": "c",
+              "partial": false,
+              "terms": [
+                {
+                  "position": 0,
+                  "column": "logged_date",
+                  "descending": false,
+                  "collation": "BINARY"
+                }
+              ],
+              "definition_sql": "CREATE INDEX idx_api_request_logs_logged_date\n                ON api_request_logs(logged_date)"
+            }
+          ],
+          "triggers": [],
+          "autoincrement": true,
+          "definition_sql": "CREATE TABLE api_request_logs (\n                id               INTEGER PRIMARY KEY AUTOINCREMENT,\n                logged_at        TEXT NOT NULL,\n                logged_date      TEXT NOT NULL,\n                method           TEXT NOT NULL,\n                path             TEXT NOT NULL,\n                query_string     TEXT,\n                status_code      INTEGER NOT NULL,\n                duration_ms      REAL NOT NULL,\n                client_ip        TEXT,\n                is_authenticated INTEGER NOT NULL DEFAULT 0,\n                api_key_hash     TEXT\n            )"
+        },
+        {
+          "schema": null,
+          "name": "api_route_request_counts",
+          "type": "table",
+          "columns": [
+            {
+              "name": "route_template",
+              "type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 1,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "request_count",
+              "type": "INTEGER",
+              "nullable": false,
+              "default": "0",
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            }
+          ],
+          "primary_key": [
+            {
+              "column": "route_template",
+              "position": 1
+            }
+          ],
+          "foreign_keys": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "indexes": [
+            {
+              "name": "sqlite_autoindex_api_route_request_counts_1",
+              "unique": true,
+              "origin": "pk",
+              "partial": false,
+              "terms": [
+                {
+                  "position": 0,
+                  "column": "route_template",
+                  "descending": false,
+                  "collation": "BINARY"
+                }
+              ],
+              "definition_sql": null
+            }
+          ],
+          "triggers": [],
+          "autoincrement": false,
+          "definition_sql": "CREATE TABLE api_route_request_counts (\n                route_template TEXT PRIMARY KEY,\n                request_count  INTEGER NOT NULL DEFAULT 0\n            )"
+        },
+        {
+          "schema": null,
+          "name": "caen_corespondenta",
+          "type": "table",
+          "columns": [
+            {
+              "name": "id",
+              "type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 1,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "cod_v2",
+              "type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "cod_v3",
+              "type": "TEXT",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "tip_corespondenta",
+              "type": "TEXT",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            }
+          ],
+          "primary_key": [
+            {
+              "column": "id",
+              "position": 1
+            }
+          ],
+          "foreign_keys": [
+            {
+              "id": 0,
+              "referenced_table": "clase",
+              "columns": [
+                {
+                  "position": 0,
+                  "column": "cod_v3"
+                }
+              ],
+              "referenced_columns": [
+                {
+                  "position": 0,
+                  "column": "cod"
+                }
+              ],
+              "on_update": "NO ACTION",
+              "on_delete": "NO ACTION",
+              "match": "NONE"
+            },
+            {
+              "id": 1,
+              "referenced_table": "caen_v2",
+              "columns": [
+                {
+                  "position": 0,
+                  "column": "cod_v2"
+                }
+              ],
+              "referenced_columns": [
+                {
+                  "position": 0,
+                  "column": "cod"
+                }
+              ],
+              "on_update": "NO ACTION",
+              "on_delete": "NO ACTION",
+              "match": "NONE"
+            }
+          ],
+          "unique_constraints": [],
+          "check_constraints": [
+            {
+              "expression": "tip_corespondenta IN\n                       ('NESCHIMBAT','RECODIFICARE','DETALIERE','AGREGARE','MIXT','NOU')"
+            }
+          ],
+          "indexes": [
+            {
+              "name": "idx_coresp_v3",
+              "unique": false,
+              "origin": "c",
+              "partial": false,
+              "terms": [
+                {
+                  "position": 0,
+                  "column": "cod_v3",
+                  "descending": false,
+                  "collation": "BINARY"
+                }
+              ],
+              "definition_sql": "CREATE INDEX idx_coresp_v3 ON caen_corespondenta(cod_v3)"
+            },
+            {
+              "name": "idx_coresp_v2",
+              "unique": false,
+              "origin": "c",
+              "partial": false,
+              "terms": [
+                {
+                  "position": 0,
+                  "column": "cod_v2",
+                  "descending": false,
+                  "collation": "BINARY"
+                }
+              ],
+              "definition_sql": "CREATE INDEX idx_coresp_v2 ON caen_corespondenta(cod_v2)"
+            }
+          ],
+          "triggers": [],
+          "autoincrement": true,
+          "definition_sql": "CREATE TABLE caen_corespondenta (\n    id                INTEGER PRIMARY KEY AUTOINCREMENT,\n    cod_v2            TEXT NULL REFERENCES caen_v2(cod),\n    cod_v3            TEXT NOT NULL REFERENCES clase(cod),\n    tip_corespondenta TEXT NOT NULL CHECK (tip_corespondenta IN\n                       ('NESCHIMBAT','RECODIFICARE','DETALIERE','AGREGARE','MIXT','NOU'))\n)"
+        },
+        {
+          "schema": null,
+          "name": "caen_v2",
+          "type": "table",
+          "columns": [
+            {
+              "name": "cod",
+              "type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 1,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "denumire",
+              "type": "TEXT",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            }
+          ],
+          "primary_key": [
+            {
+              "column": "cod",
+              "position": 1
+            }
+          ],
+          "foreign_keys": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "indexes": [
+            {
+              "name": "sqlite_autoindex_caen_v2_1",
+              "unique": true,
+              "origin": "pk",
+              "partial": false,
+              "terms": [
+                {
+                  "position": 0,
+                  "column": "cod",
+                  "descending": false,
+                  "collation": "BINARY"
+                }
+              ],
+              "definition_sql": null
+            }
+          ],
+          "triggers": [],
+          "autoincrement": false,
+          "definition_sql": "CREATE TABLE caen_v2 (\n    cod      TEXT PRIMARY KEY,\n    denumire TEXT NOT NULL\n)"
+        },
+        {
+          "schema": null,
+          "name": "clase",
+          "type": "table",
+          "columns": [
+            {
+              "name": "cod",
+              "type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 1,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "denumire",
+              "type": "TEXT",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "grupa_cod",
+              "type": "TEXT",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            }
+          ],
+          "primary_key": [
+            {
+              "column": "cod",
+              "position": 1
+            }
+          ],
+          "foreign_keys": [
+            {
+              "id": 0,
+              "referenced_table": "grupe",
+              "columns": [
+                {
+                  "position": 0,
+                  "column": "grupa_cod"
+                }
+              ],
+              "referenced_columns": [
+                {
+                  "position": 0,
+                  "column": "cod"
+                }
+              ],
+              "on_update": "NO ACTION",
+              "on_delete": "NO ACTION",
+              "match": "NONE"
+            }
+          ],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "indexes": [
+            {
+              "name": "idx_clase_denumire",
+              "unique": false,
+              "origin": "c",
+              "partial": false,
+              "terms": [
+                {
+                  "position": 0,
+                  "column": "denumire",
+                  "descending": false,
+                  "collation": "BINARY"
+                }
+              ],
+              "definition_sql": "CREATE INDEX idx_clase_denumire ON clase(denumire)"
+            },
+            {
+              "name": "sqlite_autoindex_clase_1",
+              "unique": true,
+              "origin": "pk",
+              "partial": false,
+              "terms": [
+                {
+                  "position": 0,
+                  "column": "cod",
+                  "descending": false,
+                  "collation": "BINARY"
+                }
+              ],
+              "definition_sql": null
+            }
+          ],
+          "triggers": [],
+          "autoincrement": false,
+          "definition_sql": "CREATE TABLE clase (\n            cod       TEXT PRIMARY KEY,\n            denumire  TEXT NOT NULL,\n            grupa_cod TEXT NOT NULL REFERENCES grupe(cod)\n        )"
+        },
+        {
+          "schema": null,
+          "name": "coduri_postale",
+          "type": "table",
+          "columns": [
+            {
+              "name": "id",
+              "type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 1,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "cod_postal",
+              "type": "TEXT",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "judet_raw",
+              "type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "judet_norm",
+              "type": "TEXT",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "cod_judet",
+              "type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "localitate_raw",
+              "type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "localitate_norm",
+              "type": "TEXT",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "localitate_parinte_raw",
+              "type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "localitate_parinte_norm",
+              "type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "cod_siruta",
+              "type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "siruta_sirsup",
+              "type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "siruta_niv",
+              "type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "sector",
+              "type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "tip_artera_raw",
+              "type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "tip_artera_norm",
+              "type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "strada_raw",
+              "type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "strada_norm",
+              "type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "numar_raw",
+              "type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "numar_tip",
+              "type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "numar_min",
+              "type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "numar_max",
+              "type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "numar_open_ended",
+              "type": "INTEGER",
+              "nullable": false,
+              "default": "0",
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "numar_paritate",
+              "type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "oficiu_distribuire",
+              "type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "sursa",
+              "type": "TEXT",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "sursa_versiune",
+              "type": "TEXT",
+              "nullable": false,
+              "default": "'infocod-mai-2016'",
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            }
+          ],
+          "primary_key": [
+            {
+              "column": "id",
+              "position": 1
+            }
+          ],
+          "foreign_keys": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "indexes": [
+            {
+              "name": "idx_cp_localitate_strada",
+              "unique": false,
+              "origin": "c",
+              "partial": false,
+              "terms": [
+                {
+                  "position": 0,
+                  "column": "localitate_norm",
+                  "descending": false,
+                  "collation": "BINARY"
+                },
+                {
+                  "position": 1,
+                  "column": "strada_norm",
+                  "descending": false,
+                  "collation": "BINARY"
+                }
+              ],
+              "definition_sql": "CREATE INDEX idx_cp_localitate_strada ON coduri_postale(localitate_norm, strada_norm)"
+            },
+            {
+              "name": "idx_cp_judet_localitate",
+              "unique": false,
+              "origin": "c",
+              "partial": false,
+              "terms": [
+                {
+                  "position": 0,
+                  "column": "judet_norm",
+                  "descending": false,
+                  "collation": "BINARY"
+                },
+                {
+                  "position": 1,
+                  "column": "localitate_norm",
+                  "descending": false,
+                  "collation": "BINARY"
+                }
+              ],
+              "definition_sql": "CREATE INDEX idx_cp_judet_localitate  ON coduri_postale(judet_norm, localitate_norm)"
+            },
+            {
+              "name": "idx_cp_cod_siruta",
+              "unique": false,
+              "origin": "c",
+              "partial": false,
+              "terms": [
+                {
+                  "position": 0,
+                  "column": "cod_siruta",
+                  "descending": false,
+                  "collation": "BINARY"
+                }
+              ],
+              "definition_sql": "CREATE INDEX idx_cp_cod_siruta        ON coduri_postale(cod_siruta)"
+            },
+            {
+              "name": "idx_cp_strada_norm",
+              "unique": false,
+              "origin": "c",
+              "partial": false,
+              "terms": [
+                {
+                  "position": 0,
+                  "column": "strada_norm",
+                  "descending": false,
+                  "collation": "BINARY"
+                }
+              ],
+              "definition_sql": "CREATE INDEX idx_cp_strada_norm       ON coduri_postale(strada_norm)"
+            },
+            {
+              "name": "idx_cp_localitate_norm",
+              "unique": false,
+              "origin": "c",
+              "partial": false,
+              "terms": [
+                {
+                  "position": 0,
+                  "column": "localitate_norm",
+                  "descending": false,
+                  "collation": "BINARY"
+                }
+              ],
+              "definition_sql": "CREATE INDEX idx_cp_localitate_norm   ON coduri_postale(localitate_norm)"
+            },
+            {
+              "name": "idx_cp_judet_norm",
+              "unique": false,
+              "origin": "c",
+              "partial": false,
+              "terms": [
+                {
+                  "position": 0,
+                  "column": "judet_norm",
+                  "descending": false,
+                  "collation": "BINARY"
+                }
+              ],
+              "definition_sql": "CREATE INDEX idx_cp_judet_norm        ON coduri_postale(judet_norm)"
+            },
+            {
+              "name": "idx_cp_cod_postal",
+              "unique": false,
+              "origin": "c",
+              "partial": false,
+              "terms": [
+                {
+                  "position": 0,
+                  "column": "cod_postal",
+                  "descending": false,
+                  "collation": "BINARY"
+                }
+              ],
+              "definition_sql": "CREATE INDEX idx_cp_cod_postal        ON coduri_postale(cod_postal)"
+            }
+          ],
+          "triggers": [],
+          "autoincrement": true,
+          "definition_sql": "CREATE TABLE coduri_postale (\n            id                      INTEGER PRIMARY KEY AUTOINCREMENT,\n            cod_postal              TEXT    NOT NULL,\n\n            judet_raw               TEXT,\n            judet_norm               TEXT    NOT NULL,\n            cod_judet                INTEGER,\n\n            localitate_raw           TEXT,\n            localitate_norm          TEXT    NOT NULL,\n            localitate_parinte_raw   TEXT,\n            localitate_parinte_norm  TEXT,\n            cod_siruta                INTEGER,\n            siruta_sirsup             INTEGER,\n            siruta_niv                 INTEGER,\n\n            sector                   INTEGER,\n\n            tip_artera_raw           TEXT,\n            tip_artera_norm          TEXT,\n            strada_raw                TEXT,\n            strada_norm                TEXT,\n\n            numar_raw                 TEXT,\n            numar_tip                  TEXT,\n            numar_min                  INTEGER,\n            numar_max                  INTEGER,\n            numar_open_ended           INTEGER NOT NULL DEFAULT 0,\n            numar_paritate              TEXT,\n\n            oficiu_distribuire         TEXT,\n            sursa                       TEXT    NOT NULL,\n            sursa_versiune              TEXT    NOT NULL DEFAULT 'infocod-mai-2016'\n        )"
+        },
+        {
+          "schema": null,
+          "name": "cursuri_valutare",
+          "type": "table",
+          "columns": [
+            {
+              "name": "data",
+              "type": "TEXT",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 1,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "valuta",
+              "type": "TEXT",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 2,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "curs",
+              "type": "REAL",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "multiplicator",
+              "type": "INTEGER",
+              "nullable": false,
+              "default": "1",
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            }
+          ],
+          "primary_key": [
+            {
+              "column": "data",
+              "position": 1
+            },
+            {
+              "column": "valuta",
+              "position": 2
+            }
+          ],
+          "foreign_keys": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "indexes": [
+            {
+              "name": "idx_cv_data",
+              "unique": false,
+              "origin": "c",
+              "partial": false,
+              "terms": [
+                {
+                  "position": 0,
+                  "column": "data",
+                  "descending": false,
+                  "collation": "BINARY"
+                }
+              ],
+              "definition_sql": "CREATE INDEX idx_cv_data   ON cursuri_valutare (data)"
+            },
+            {
+              "name": "idx_cv_valuta",
+              "unique": false,
+              "origin": "c",
+              "partial": false,
+              "terms": [
+                {
+                  "position": 0,
+                  "column": "valuta",
+                  "descending": false,
+                  "collation": "BINARY"
+                }
+              ],
+              "definition_sql": "CREATE INDEX idx_cv_valuta ON cursuri_valutare (valuta)"
+            },
+            {
+              "name": "sqlite_autoindex_cursuri_valutare_1",
+              "unique": true,
+              "origin": "pk",
+              "partial": false,
+              "terms": [
+                {
+                  "position": 0,
+                  "column": "data",
+                  "descending": false,
+                  "collation": "BINARY"
+                },
+                {
+                  "position": 1,
+                  "column": "valuta",
+                  "descending": false,
+                  "collation": "BINARY"
+                }
+              ],
+              "definition_sql": null
+            }
+          ],
+          "triggers": [],
+          "autoincrement": false,
+          "definition_sql": "CREATE TABLE cursuri_valutare (\n    data         TEXT    NOT NULL,\n    valuta       TEXT    NOT NULL,\n    curs         REAL    NOT NULL,\n    multiplicator INTEGER NOT NULL DEFAULT 1,\n    PRIMARY KEY (data, valuta)\n)"
+        },
+        {
+          "schema": null,
+          "name": "diviziuni",
+          "type": "table",
+          "columns": [
+            {
+              "name": "cod",
+              "type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 1,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "denumire",
+              "type": "TEXT",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "sectiune_cod",
+              "type": "TEXT",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            }
+          ],
+          "primary_key": [
+            {
+              "column": "cod",
+              "position": 1
+            }
+          ],
+          "foreign_keys": [
+            {
+              "id": 0,
+              "referenced_table": "sectiuni",
+              "columns": [
+                {
+                  "position": 0,
+                  "column": "sectiune_cod"
+                }
+              ],
+              "referenced_columns": [
+                {
+                  "position": 0,
+                  "column": "cod"
+                }
+              ],
+              "on_update": "NO ACTION",
+              "on_delete": "NO ACTION",
+              "match": "NONE"
+            }
+          ],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "indexes": [
+            {
+              "name": "sqlite_autoindex_diviziuni_1",
+              "unique": true,
+              "origin": "pk",
+              "partial": false,
+              "terms": [
+                {
+                  "position": 0,
+                  "column": "cod",
+                  "descending": false,
+                  "collation": "BINARY"
+                }
+              ],
+              "definition_sql": null
+            }
+          ],
+          "triggers": [],
+          "autoincrement": false,
+          "definition_sql": "CREATE TABLE diviziuni (\n            cod          TEXT PRIMARY KEY,\n            denumire     TEXT NOT NULL,\n            sectiune_cod TEXT NOT NULL REFERENCES sectiuni(cod)\n        )"
+        },
+        {
+          "schema": null,
+          "name": "grupe",
+          "type": "table",
+          "columns": [
+            {
+              "name": "cod",
+              "type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 1,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "denumire",
+              "type": "TEXT",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "diviziune_cod",
+              "type": "TEXT",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            }
+          ],
+          "primary_key": [
+            {
+              "column": "cod",
+              "position": 1
+            }
+          ],
+          "foreign_keys": [
+            {
+              "id": 0,
+              "referenced_table": "diviziuni",
+              "columns": [
+                {
+                  "position": 0,
+                  "column": "diviziune_cod"
+                }
+              ],
+              "referenced_columns": [
+                {
+                  "position": 0,
+                  "column": "cod"
+                }
+              ],
+              "on_update": "NO ACTION",
+              "on_delete": "NO ACTION",
+              "match": "NONE"
+            }
+          ],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "indexes": [
+            {
+              "name": "sqlite_autoindex_grupe_1",
+              "unique": true,
+              "origin": "pk",
+              "partial": false,
+              "terms": [
+                {
+                  "position": 0,
+                  "column": "cod",
+                  "descending": false,
+                  "collation": "BINARY"
+                }
+              ],
+              "definition_sql": null
+            }
+          ],
+          "triggers": [],
+          "autoincrement": false,
+          "definition_sql": "CREATE TABLE grupe (\n            cod          TEXT PRIMARY KEY,\n            denumire     TEXT NOT NULL,\n            diviziune_cod TEXT NOT NULL REFERENCES diviziuni(cod)\n        )"
+        },
+        {
+          "schema": null,
+          "name": "judete",
+          "type": "table",
+          "columns": [
+            {
+              "name": "cod_judet",
+              "type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 1,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "denumire",
+              "type": "TEXT",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "cod_regiune",
+              "type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "abbr",
+              "type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "cod_siruta_judet",
+              "type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            }
+          ],
+          "primary_key": [
+            {
+              "column": "cod_judet",
+              "position": 1
+            }
+          ],
+          "foreign_keys": [
+            {
+              "id": 0,
+              "referenced_table": "regiuni",
+              "columns": [
+                {
+                  "position": 0,
+                  "column": "cod_regiune"
+                }
+              ],
+              "referenced_columns": [
+                {
+                  "position": 0,
+                  "column": "cod_regiune"
+                }
+              ],
+              "on_update": "NO ACTION",
+              "on_delete": "NO ACTION",
+              "match": "NONE"
+            }
+          ],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "indexes": [
+            {
+              "name": "idx_judete_abbr",
+              "unique": true,
+              "origin": "c",
+              "partial": false,
+              "terms": [
+                {
+                  "position": 0,
+                  "column": "abbr",
+                  "descending": false,
+                  "collation": "BINARY"
+                }
+              ],
+              "definition_sql": "CREATE UNIQUE INDEX idx_judete_abbr ON judete(abbr)"
+            }
+          ],
+          "triggers": [],
+          "autoincrement": false,
+          "definition_sql": "CREATE TABLE judete (\n            cod_judet INTEGER PRIMARY KEY,\n            denumire  TEXT NOT NULL\n        , cod_regiune INTEGER REFERENCES regiuni(cod_regiune), abbr TEXT, cod_siruta_judet INTEGER)"
+        },
+        {
+          "schema": null,
+          "name": "localitati",
+          "type": "table",
+          "columns": [
+            {
+              "name": "cod_siruta",
+              "type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 1,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "denumire",
+              "type": "TEXT",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "denumire_diacritice",
+              "type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "tip_cod",
+              "type": "INTEGER",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "tip_abrev",
+              "type": "TEXT",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "tip_denumire",
+              "type": "TEXT",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "cod_judet",
+              "type": "INTEGER",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            }
+          ],
+          "primary_key": [
+            {
+              "column": "cod_siruta",
+              "position": 1
+            }
+          ],
+          "foreign_keys": [
+            {
+              "id": 0,
+              "referenced_table": "judete",
+              "columns": [
+                {
+                  "position": 0,
+                  "column": "cod_judet"
+                }
+              ],
+              "referenced_columns": [
+                {
+                  "position": 0,
+                  "column": "cod_judet"
+                }
+              ],
+              "on_update": "NO ACTION",
+              "on_delete": "NO ACTION",
+              "match": "NONE"
+            }
+          ],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "indexes": [
+            {
+              "name": "idx_localitati_tip",
+              "unique": false,
+              "origin": "c",
+              "partial": false,
+              "terms": [
+                {
+                  "position": 0,
+                  "column": "tip_cod",
+                  "descending": false,
+                  "collation": "BINARY"
+                }
+              ],
+              "definition_sql": "CREATE INDEX idx_localitati_tip                 ON localitati(tip_cod)"
+            },
+            {
+              "name": "idx_localitati_judet",
+              "unique": false,
+              "origin": "c",
+              "partial": false,
+              "terms": [
+                {
+                  "position": 0,
+                  "column": "cod_judet",
+                  "descending": false,
+                  "collation": "BINARY"
+                }
+              ],
+              "definition_sql": "CREATE INDEX idx_localitati_judet               ON localitati(cod_judet)"
+            },
+            {
+              "name": "idx_localitati_denumire_diacritice",
+              "unique": false,
+              "origin": "c",
+              "partial": false,
+              "terms": [
+                {
+                  "position": 0,
+                  "column": "denumire_diacritice",
+                  "descending": false,
+                  "collation": "BINARY"
+                }
+              ],
+              "definition_sql": "CREATE INDEX idx_localitati_denumire_diacritice ON localitati(denumire_diacritice)"
+            },
+            {
+              "name": "idx_localitati_denumire",
+              "unique": false,
+              "origin": "c",
+              "partial": false,
+              "terms": [
+                {
+                  "position": 0,
+                  "column": "denumire",
+                  "descending": false,
+                  "collation": "BINARY"
+                }
+              ],
+              "definition_sql": "CREATE INDEX idx_localitati_denumire            ON localitati(denumire)"
+            }
+          ],
+          "triggers": [],
+          "autoincrement": false,
+          "definition_sql": "CREATE TABLE localitati (\n            cod_siruta          INTEGER PRIMARY KEY,\n            denumire            TEXT    NOT NULL,\n            denumire_diacritice TEXT,\n            tip_cod             INTEGER NOT NULL,\n            tip_abrev           TEXT    NOT NULL,\n            tip_denumire        TEXT    NOT NULL,\n            cod_judet           INTEGER NOT NULL REFERENCES judete(cod_judet)\n        )"
+        },
+        {
+          "schema": null,
+          "name": "localitati_componente",
+          "type": "table",
+          "columns": [
+            {
+              "name": "cod_siruta",
+              "type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 1,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "denumire",
+              "type": "TEXT",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "denumire_ascii",
+              "type": "TEXT",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "tip_cod",
+              "type": "INTEGER",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "tip_denumire",
+              "type": "TEXT",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "cod_siruta_parinte",
+              "type": "INTEGER",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "cod_judet",
+              "type": "INTEGER",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            }
+          ],
+          "primary_key": [
+            {
+              "column": "cod_siruta",
+              "position": 1
+            }
+          ],
+          "foreign_keys": [
+            {
+              "id": 0,
+              "referenced_table": "judete",
+              "columns": [
+                {
+                  "position": 0,
+                  "column": "cod_judet"
+                }
+              ],
+              "referenced_columns": [
+                {
+                  "position": 0,
+                  "column": "cod_judet"
+                }
+              ],
+              "on_update": "NO ACTION",
+              "on_delete": "NO ACTION",
+              "match": "NONE"
+            },
+            {
+              "id": 1,
+              "referenced_table": "localitati",
+              "columns": [
+                {
+                  "position": 0,
+                  "column": "cod_siruta_parinte"
+                }
+              ],
+              "referenced_columns": [
+                {
+                  "position": 0,
+                  "column": "cod_siruta"
+                }
+              ],
+              "on_update": "NO ACTION",
+              "on_delete": "NO ACTION",
+              "match": "NONE"
+            }
+          ],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "indexes": [
+            {
+              "name": "idx_localitati_componente_denumire_ascii",
+              "unique": false,
+              "origin": "c",
+              "partial": false,
+              "terms": [
+                {
+                  "position": 0,
+                  "column": "denumire_ascii",
+                  "descending": false,
+                  "collation": "BINARY"
+                }
+              ],
+              "definition_sql": "CREATE INDEX idx_localitati_componente_denumire_ascii ON localitati_componente(denumire_ascii)"
+            },
+            {
+              "name": "idx_localitati_componente_denumire",
+              "unique": false,
+              "origin": "c",
+              "partial": false,
+              "terms": [
+                {
+                  "position": 0,
+                  "column": "denumire",
+                  "descending": false,
+                  "collation": "BINARY"
+                }
+              ],
+              "definition_sql": "CREATE INDEX idx_localitati_componente_denumire     ON localitati_componente(denumire)"
+            },
+            {
+              "name": "idx_localitati_componente_judet",
+              "unique": false,
+              "origin": "c",
+              "partial": false,
+              "terms": [
+                {
+                  "position": 0,
+                  "column": "cod_judet",
+                  "descending": false,
+                  "collation": "BINARY"
+                }
+              ],
+              "definition_sql": "CREATE INDEX idx_localitati_componente_judet        ON localitati_componente(cod_judet)"
+            },
+            {
+              "name": "idx_localitati_componente_parinte",
+              "unique": false,
+              "origin": "c",
+              "partial": false,
+              "terms": [
+                {
+                  "position": 0,
+                  "column": "cod_siruta_parinte",
+                  "descending": false,
+                  "collation": "BINARY"
+                }
+              ],
+              "definition_sql": "CREATE INDEX idx_localitati_componente_parinte      ON localitati_componente(cod_siruta_parinte)"
+            }
+          ],
+          "triggers": [],
+          "autoincrement": false,
+          "definition_sql": "CREATE TABLE localitati_componente (\n            cod_siruta         INTEGER PRIMARY KEY,\n            denumire           TEXT    NOT NULL,\n            denumire_ascii     TEXT    NOT NULL,\n            tip_cod            INTEGER NOT NULL,\n            tip_denumire       TEXT    NOT NULL,\n            cod_siruta_parinte INTEGER NOT NULL REFERENCES localitati(cod_siruta),\n            cod_judet          INTEGER NOT NULL REFERENCES judete(cod_judet)\n        )"
+        },
+        {
+          "schema": null,
+          "name": "localitati_geo",
+          "type": "table",
+          "columns": [
+            {
+              "name": "gid",
+              "type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 1,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "nume_uat",
+              "type": "TEXT",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "nume_uat_norm",
+              "type": "TEXT",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "natlevname",
+              "type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "natcode",
+              "type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "judet",
+              "type": "TEXT",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "judet_norm",
+              "type": "TEXT",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "lat",
+              "type": "REAL",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "lon",
+              "type": "REAL",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "cod_siruta",
+              "type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            }
+          ],
+          "primary_key": [
+            {
+              "column": "gid",
+              "position": 1
+            }
+          ],
+          "foreign_keys": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "indexes": [
+            {
+              "name": "idx_localitati_geo_cod_siruta",
+              "unique": false,
+              "origin": "c",
+              "partial": false,
+              "terms": [
+                {
+                  "position": 0,
+                  "column": "cod_siruta",
+                  "descending": false,
+                  "collation": "BINARY"
+                }
+              ],
+              "definition_sql": "CREATE INDEX idx_localitati_geo_cod_siruta ON localitati_geo(cod_siruta)"
+            },
+            {
+              "name": "idx_localitati_geo_judet_norm",
+              "unique": false,
+              "origin": "c",
+              "partial": false,
+              "terms": [
+                {
+                  "position": 0,
+                  "column": "judet_norm",
+                  "descending": false,
+                  "collation": "BINARY"
+                }
+              ],
+              "definition_sql": "CREATE INDEX idx_localitati_geo_judet_norm ON localitati_geo(judet_norm)"
+            },
+            {
+              "name": "idx_localitati_geo_nume_norm",
+              "unique": false,
+              "origin": "c",
+              "partial": false,
+              "terms": [
+                {
+                  "position": 0,
+                  "column": "nume_uat_norm",
+                  "descending": false,
+                  "collation": "BINARY"
+                }
+              ],
+              "definition_sql": "CREATE INDEX idx_localitati_geo_nume_norm  ON localitati_geo(nume_uat_norm)"
+            }
+          ],
+          "triggers": [],
+          "autoincrement": false,
+          "definition_sql": "CREATE TABLE localitati_geo (\n            gid           INTEGER PRIMARY KEY,\n            nume_uat      TEXT NOT NULL,\n            nume_uat_norm TEXT NOT NULL,\n            natlevname    TEXT,\n            natcode       TEXT,\n            judet         TEXT NOT NULL,\n            judet_norm    TEXT NOT NULL,\n            lat           REAL,\n            lon           REAL\n        , cod_siruta INTEGER)"
+        },
+        {
+          "schema": null,
+          "name": "localitati_geo_rtree",
+          "type": "table",
+          "columns": [
+            {
+              "name": "gid",
+              "type": "INT",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "min_lat",
+              "type": "REAL",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "max_lat",
+              "type": "REAL",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "min_lon",
+              "type": "REAL",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "max_lon",
+              "type": "REAL",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            }
+          ],
+          "primary_key": [],
+          "foreign_keys": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "indexes": [],
+          "triggers": [],
+          "autoincrement": false,
+          "definition_sql": "CREATE VIRTUAL TABLE localitati_geo_rtree USING rtree(gid, min_lat, max_lat, min_lon, max_lon)"
+        },
+        {
+          "schema": null,
+          "name": "localitati_geo_rtree_node",
+          "type": "table",
+          "columns": [
+            {
+              "name": "nodeno",
+              "type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 1,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "data",
+              "type": "",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            }
+          ],
+          "primary_key": [
+            {
+              "column": "nodeno",
+              "position": 1
+            }
+          ],
+          "foreign_keys": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "indexes": [],
+          "triggers": [],
+          "autoincrement": false,
+          "definition_sql": "CREATE TABLE \"localitati_geo_rtree_node\"(nodeno INTEGER PRIMARY KEY,data)"
+        },
+        {
+          "schema": null,
+          "name": "localitati_geo_rtree_parent",
+          "type": "table",
+          "columns": [
+            {
+              "name": "nodeno",
+              "type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 1,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "parentnode",
+              "type": "",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            }
+          ],
+          "primary_key": [
+            {
+              "column": "nodeno",
+              "position": 1
+            }
+          ],
+          "foreign_keys": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "indexes": [],
+          "triggers": [],
+          "autoincrement": false,
+          "definition_sql": "CREATE TABLE \"localitati_geo_rtree_parent\"(nodeno INTEGER PRIMARY KEY,parentnode)"
+        },
+        {
+          "schema": null,
+          "name": "localitati_geo_rtree_rowid",
+          "type": "table",
+          "columns": [
+            {
+              "name": "rowid",
+              "type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 1,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "nodeno",
+              "type": "",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            }
+          ],
+          "primary_key": [
+            {
+              "column": "rowid",
+              "position": 1
+            }
+          ],
+          "foreign_keys": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "indexes": [],
+          "triggers": [],
+          "autoincrement": false,
+          "definition_sql": "CREATE TABLE \"localitati_geo_rtree_rowid\"(rowid INTEGER PRIMARY KEY,nodeno)"
+        },
+        {
+          "schema": null,
+          "name": "regiuni",
+          "type": "table",
+          "columns": [
+            {
+              "name": "cod_regiune",
+              "type": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 1,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "denumire",
+              "type": "TEXT",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "nuts2",
+              "type": "TEXT",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            }
+          ],
+          "primary_key": [
+            {
+              "column": "cod_regiune",
+              "position": 1
+            }
+          ],
+          "foreign_keys": [],
+          "unique_constraints": [
+            {
+              "name": "sqlite_autoindex_regiuni_1",
+              "columns": [
+                "nuts2"
+              ]
+            }
+          ],
+          "check_constraints": [],
+          "indexes": [
+            {
+              "name": "sqlite_autoindex_regiuni_1",
+              "unique": true,
+              "origin": "u",
+              "partial": false,
+              "terms": [
+                {
+                  "position": 0,
+                  "column": "nuts2",
+                  "descending": false,
+                  "collation": "BINARY"
+                }
+              ],
+              "definition_sql": null
+            }
+          ],
+          "triggers": [],
+          "autoincrement": false,
+          "definition_sql": "CREATE TABLE regiuni (\n            cod_regiune INTEGER PRIMARY KEY,\n            denumire    TEXT NOT NULL,\n            nuts2       TEXT NOT NULL UNIQUE\n        )"
+        },
+        {
+          "schema": null,
+          "name": "sectiuni",
+          "type": "table",
+          "columns": [
+            {
+              "name": "cod",
+              "type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 1,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "denumire",
+              "type": "TEXT",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            }
+          ],
+          "primary_key": [
+            {
+              "column": "cod",
+              "position": 1
+            }
+          ],
+          "foreign_keys": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "indexes": [
+            {
+              "name": "sqlite_autoindex_sectiuni_1",
+              "unique": true,
+              "origin": "pk",
+              "partial": false,
+              "terms": [
+                {
+                  "position": 0,
+                  "column": "cod",
+                  "descending": false,
+                  "collation": "BINARY"
+                }
+              ],
+              "definition_sql": null
+            }
+          ],
+          "triggers": [],
+          "autoincrement": false,
+          "definition_sql": "CREATE TABLE sectiuni (\n            cod   TEXT PRIMARY KEY,\n            denumire TEXT NOT NULL\n        )"
+        },
+        {
+          "schema": null,
+          "name": "zile_libere",
+          "type": "table",
+          "columns": [
+            {
+              "name": "data",
+              "type": "TEXT",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 1,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "zi_saptamana",
+              "type": "TEXT",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "denumire_sarbatoare",
+              "type": "TEXT",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 2,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "temei_art_139_codul_muncii",
+              "type": "TEXT",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "cade_in_weekend",
+              "type": "INTEGER",
+              "nullable": false,
+              "default": "0",
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "observatii",
+              "type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "sursa_legala",
+              "type": "TEXT",
+              "nullable": false,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "sursa_calendar",
+              "type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            },
+            {
+              "name": "sursa_verificare_suplimentara",
+              "type": "TEXT",
+              "nullable": true,
+              "default": null,
+              "primary_key_position": 0,
+              "generated": false,
+              "hidden_code": 0
+            }
+          ],
+          "primary_key": [
+            {
+              "column": "data",
+              "position": 1
+            },
+            {
+              "column": "denumire_sarbatoare",
+              "position": 2
+            }
+          ],
+          "foreign_keys": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "indexes": [
+            {
+              "name": "idx_zile_libere_data",
+              "unique": false,
+              "origin": "c",
+              "partial": false,
+              "terms": [
+                {
+                  "position": 0,
+                  "column": "data",
+                  "descending": false,
+                  "collation": "BINARY"
+                }
+              ],
+              "definition_sql": "CREATE INDEX idx_zile_libere_data ON zile_libere (data)"
+            },
+            {
+              "name": "sqlite_autoindex_zile_libere_1",
+              "unique": true,
+              "origin": "pk",
+              "partial": false,
+              "terms": [
+                {
+                  "position": 0,
+                  "column": "data",
+                  "descending": false,
+                  "collation": "BINARY"
+                },
+                {
+                  "position": 1,
+                  "column": "denumire_sarbatoare",
+                  "descending": false,
+                  "collation": "BINARY"
+                }
+              ],
+              "definition_sql": null
+            }
+          ],
+          "triggers": [],
+          "autoincrement": false,
+          "definition_sql": "CREATE TABLE zile_libere (\n    data                          TEXT    NOT NULL,\n    zi_saptamana                  TEXT    NOT NULL,\n    denumire_sarbatoare           TEXT    NOT NULL,\n    temei_art_139_codul_muncii    TEXT    NOT NULL,\n    cade_in_weekend               INTEGER NOT NULL DEFAULT 0,\n    observatii                    TEXT,\n    sursa_legala                  TEXT    NOT NULL,\n    sursa_calendar                TEXT,\n    sursa_verificare_suplimentara TEXT,\n    PRIMARY KEY (data, denumire_sarbatoare)\n)"
+        }
+      ],
+      "sequences": [],
+      "extensions": []
+    }
+  ]
+}

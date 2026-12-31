@@ -1,0 +1,5791 @@
+{
+  "format_version": "1.0",
+  "metadata": {
+    "engine": "postgresql",
+    "inspection_mode": "runtime",
+    "generated_at_utc": "2026-12-31T08:43:27+00:00",
+    "configured_by": "DATABASE_URL from environment or project .env",
+    "limitations": [
+      "Only PostgreSQL catalogs were read; no application rows were queried.",
+      "Catalog visibility is limited to objects visible to the configured database role."
+    ]
+  },
+  "databases": [
+    {
+      "metadata": {
+        "engine": "postgresql",
+        "database_name": "companies",
+        "source": "runtime introspection",
+        "server_version": "18.4",
+        "server_encoding": "UTF8",
+        "schemas": [
+          "public",
+          "tema2026"
+        ]
+      },
+      "objects": [
+        {
+          "schema": "public",
+          "name": "companies",
+          "type": "table",
+          "columns": [
+            {
+              "name": "id",
+              "type": "integer",
+              "nullable": false,
+              "default": "nextval('companies_id_seq'::regclass)",
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "name",
+              "type": "text",
+              "nullable": false,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "normalized_name",
+              "type": "character varying(512)",
+              "nullable": false,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "cui",
+              "type": "bigint",
+              "nullable": false,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "registration_number",
+              "type": "character varying(64)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "registration_date",
+              "type": "date",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "euid",
+              "type": "character varying(128)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "legal_form",
+              "type": "character varying(64)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "country",
+              "type": "character varying(128)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "county",
+              "type": "character varying(128)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "locality",
+              "type": "character varying(255)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "street",
+              "type": "character varying(255)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "street_number",
+              "type": "character varying(64)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "building",
+              "type": "character varying(64)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "staircase",
+              "type": "character varying(64)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "floor",
+              "type": "character varying(64)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "apartment",
+              "type": "character varying(64)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "postal_code",
+              "type": "character varying(32)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "sector",
+              "type": "character varying(32)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "address_extra",
+              "type": "text",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "website",
+              "type": "character varying(255)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "parent_company_country",
+              "type": "character varying(128)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "created_at",
+              "type": "timestamp with time zone",
+              "nullable": false,
+              "default": "CURRENT_TIMESTAMP",
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "updated_at",
+              "type": "timestamp with time zone",
+              "nullable": false,
+              "default": "CURRENT_TIMESTAMP",
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "latitude",
+              "type": "double precision",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "longitude",
+              "type": "double precision",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "geocode_score",
+              "type": "double precision",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "geocode_status",
+              "type": "character varying(32)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "geocoded_at",
+              "type": "timestamp with time zone",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "is_active",
+              "type": "boolean",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "stare_verificata_la",
+              "type": "timestamp with time zone",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "caen_principal_status",
+              "type": "character varying(32)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "caen_principal_verificat_la",
+              "type": "timestamp with time zone",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "ultima_data_activa_cunoscuta",
+              "type": "date",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "prima_data_inactiva_cunoscuta",
+              "type": "date",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "fereastra_inchidere_tip",
+              "type": "character varying(32)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "prima_data_radiata_cunoscuta",
+              "type": "date",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            }
+          ],
+          "primary_key": [
+            {
+              "name": "companies_pkey1",
+              "definition": "PRIMARY KEY (id)"
+            }
+          ],
+          "foreign_keys": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "constraints": [
+            {
+              "name": "companies_created_at_not_null1",
+              "type": "n",
+              "definition": "NOT NULL created_at",
+              "deferrable": false,
+              "initially_deferred": false,
+              "validated": true
+            },
+            {
+              "name": "companies_cui_not_null1",
+              "type": "n",
+              "definition": "NOT NULL cui",
+              "deferrable": false,
+              "initially_deferred": false,
+              "validated": true
+            },
+            {
+              "name": "companies_id_not_null1",
+              "type": "n",
+              "definition": "NOT NULL id",
+              "deferrable": false,
+              "initially_deferred": false,
+              "validated": true
+            },
+            {
+              "name": "companies_name_not_null1",
+              "type": "n",
+              "definition": "NOT NULL name",
+              "deferrable": false,
+              "initially_deferred": false,
+              "validated": true
+            },
+            {
+              "name": "companies_normalized_name_not_null1",
+              "type": "n",
+              "definition": "NOT NULL normalized_name",
+              "deferrable": false,
+              "initially_deferred": false,
+              "validated": true
+            },
+            {
+              "name": "companies_pkey1",
+              "type": "primary_key",
+              "definition": "PRIMARY KEY (id)",
+              "deferrable": false,
+              "initially_deferred": false,
+              "validated": true
+            },
+            {
+              "name": "companies_updated_at_not_null1",
+              "type": "n",
+              "definition": "NOT NULL updated_at",
+              "deferrable": false,
+              "initially_deferred": false,
+              "validated": true
+            }
+          ],
+          "indexes": [
+            {
+              "name": "companies_pkey1",
+              "method": "btree",
+              "definition_sql": "CREATE UNIQUE INDEX companies_pkey1 ON public.companies USING btree (id)",
+              "unique": true,
+              "primary": true,
+              "valid": true
+            },
+            {
+              "name": "idx_companies_county_locality",
+              "method": "btree",
+              "definition_sql": "CREATE INDEX idx_companies_county_locality ON public.companies USING btree (county, locality)",
+              "unique": false,
+              "primary": false,
+              "valid": true
+            },
+            {
+              "name": "idx_companies_geocode_pending",
+              "method": "btree",
+              "definition_sql": "CREATE INDEX idx_companies_geocode_pending ON public.companies USING btree (id) WHERE (geocode_status IS NULL)",
+              "unique": false,
+              "primary": false,
+              "valid": true
+            },
+            {
+              "name": "ix_companies_caen_principal_status",
+              "method": "btree",
+              "definition_sql": "CREATE INDEX ix_companies_caen_principal_status ON public.companies USING btree (caen_principal_status)",
+              "unique": false,
+              "primary": false,
+              "valid": true
+            },
+            {
+              "name": "ix_companies_county",
+              "method": "btree",
+              "definition_sql": "CREATE INDEX ix_companies_county ON public.companies USING btree (county)",
+              "unique": false,
+              "primary": false,
+              "valid": true
+            },
+            {
+              "name": "ix_companies_cui",
+              "method": "btree",
+              "definition_sql": "CREATE UNIQUE INDEX ix_companies_cui ON public.companies USING btree (cui)",
+              "unique": true,
+              "primary": false,
+              "valid": true
+            },
+            {
+              "name": "ix_companies_geocode_status",
+              "method": "btree",
+              "definition_sql": "CREATE INDEX ix_companies_geocode_status ON public.companies USING btree (geocode_status)",
+              "unique": false,
+              "primary": false,
+              "valid": true
+            },
+            {
+              "name": "ix_companies_locality",
+              "method": "btree",
+              "definition_sql": "CREATE INDEX ix_companies_locality ON public.companies USING btree (locality)",
+              "unique": false,
+              "primary": false,
+              "valid": true
+            },
+            {
+              "name": "ix_companies_normalized_name_trgm",
+              "method": "gin",
+              "definition_sql": "CREATE INDEX ix_companies_normalized_name_trgm ON public.companies USING gin (normalized_name gin_trgm_ops)",
+              "unique": false,
+              "primary": false,
+              "valid": true
+            },
+            {
+              "name": "ix_companies_registration_number",
+              "method": "btree",
+              "definition_sql": "CREATE INDEX ix_companies_registration_number ON public.companies USING btree (registration_number)",
+              "unique": false,
+              "primary": false,
+              "valid": true
+            }
+          ],
+          "triggers": [],
+          "definition_sql": null
+        },
+        {
+          "schema": "public",
+          "name": "companies_bk",
+          "type": "table",
+          "columns": [
+            {
+              "name": "id",
+              "type": "integer",
+              "nullable": false,
+              "default": "nextval('companies_id_seq'::regclass)",
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "name",
+              "type": "text",
+              "nullable": false,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "normalized_name",
+              "type": "character varying(512)",
+              "nullable": false,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "cui",
+              "type": "bigint",
+              "nullable": false,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "registration_number",
+              "type": "character varying(64)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "registration_date",
+              "type": "date",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "euid",
+              "type": "character varying(128)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "legal_form",
+              "type": "character varying(64)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "country",
+              "type": "character varying(128)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "county",
+              "type": "character varying(128)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "locality",
+              "type": "character varying(255)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "street",
+              "type": "character varying(255)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "street_number",
+              "type": "character varying(64)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "building",
+              "type": "character varying(64)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "staircase",
+              "type": "character varying(64)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "floor",
+              "type": "character varying(64)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "apartment",
+              "type": "character varying(64)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "postal_code",
+              "type": "character varying(32)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "sector",
+              "type": "character varying(32)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "address_extra",
+              "type": "text",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "website",
+              "type": "character varying(255)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "parent_company_country",
+              "type": "character varying(128)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "created_at",
+              "type": "timestamp with time zone",
+              "nullable": false,
+              "default": "CURRENT_TIMESTAMP",
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "updated_at",
+              "type": "timestamp with time zone",
+              "nullable": false,
+              "default": "CURRENT_TIMESTAMP",
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "latitude",
+              "type": "double precision",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "longitude",
+              "type": "double precision",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "geocode_score",
+              "type": "double precision",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "geocode_status",
+              "type": "character varying(32)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "geocoded_at",
+              "type": "timestamp with time zone",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            }
+          ],
+          "primary_key": [
+            {
+              "name": "companies_pkey",
+              "definition": "PRIMARY KEY (id)"
+            }
+          ],
+          "foreign_keys": [],
+          "unique_constraints": [
+            {
+              "name": "companies_cui_key",
+              "definition": "UNIQUE (cui)"
+            }
+          ],
+          "check_constraints": [],
+          "constraints": [
+            {
+              "name": "companies_created_at_not_null",
+              "type": "n",
+              "definition": "NOT NULL created_at",
+              "deferrable": false,
+              "initially_deferred": false,
+              "validated": true
+            },
+            {
+              "name": "companies_cui_key",
+              "type": "unique",
+              "definition": "UNIQUE (cui)",
+              "deferrable": false,
+              "initially_deferred": false,
+              "validated": true
+            },
+            {
+              "name": "companies_cui_not_null",
+              "type": "n",
+              "definition": "NOT NULL cui",
+              "deferrable": false,
+              "initially_deferred": false,
+              "validated": true
+            },
+            {
+              "name": "companies_id_not_null",
+              "type": "n",
+              "definition": "NOT NULL id",
+              "deferrable": false,
+              "initially_deferred": false,
+              "validated": true
+            },
+            {
+              "name": "companies_name_not_null",
+              "type": "n",
+              "definition": "NOT NULL name",
+              "deferrable": false,
+              "initially_deferred": false,
+              "validated": true
+            },
+            {
+              "name": "companies_normalized_name_not_null",
+              "type": "n",
+              "definition": "NOT NULL normalized_name",
+              "deferrable": false,
+              "initially_deferred": false,
+              "validated": true
+            },
+            {
+              "name": "companies_pkey",
+              "type": "primary_key",
+              "definition": "PRIMARY KEY (id)",
+              "deferrable": false,
+              "initially_deferred": false,
+              "validated": true
+            },
+            {
+              "name": "companies_updated_at_not_null",
+              "type": "n",
+              "definition": "NOT NULL updated_at",
+              "deferrable": false,
+              "initially_deferred": false,
+              "validated": true
+            }
+          ],
+          "indexes": [
+            {
+              "name": "companies_cui_key",
+              "method": "btree",
+              "definition_sql": "CREATE UNIQUE INDEX companies_cui_key ON public.companies_bk USING btree (cui)",
+              "unique": true,
+              "primary": false,
+              "valid": true
+            },
+            {
+              "name": "companies_pkey",
+              "method": "btree",
+              "definition_sql": "CREATE UNIQUE INDEX companies_pkey ON public.companies_bk USING btree (id)",
+              "unique": true,
+              "primary": true,
+              "valid": true
+            },
+            {
+              "name": "ix_companies_bk_cui",
+              "method": "btree",
+              "definition_sql": "CREATE UNIQUE INDEX ix_companies_bk_cui ON public.companies_bk USING btree (cui)",
+              "unique": true,
+              "primary": false,
+              "valid": true
+            },
+            {
+              "name": "ix_companies_bk_geocode_status",
+              "method": "btree",
+              "definition_sql": "CREATE INDEX ix_companies_bk_geocode_status ON public.companies_bk USING btree (geocode_status)",
+              "unique": false,
+              "primary": false,
+              "valid": true
+            },
+            {
+              "name": "ix_companies_bk_normalized_name",
+              "method": "btree",
+              "definition_sql": "CREATE INDEX ix_companies_bk_normalized_name ON public.companies_bk USING btree (normalized_name)",
+              "unique": false,
+              "primary": false,
+              "valid": true
+            },
+            {
+              "name": "ix_companies_bk_normalized_name_btree",
+              "method": "btree",
+              "definition_sql": "CREATE INDEX ix_companies_bk_normalized_name_btree ON public.companies_bk USING btree (normalized_name)",
+              "unique": false,
+              "primary": false,
+              "valid": true
+            },
+            {
+              "name": "ix_companies_bk_normalized_name_trgm",
+              "method": "gin",
+              "definition_sql": "CREATE INDEX ix_companies_bk_normalized_name_trgm ON public.companies_bk USING gin (normalized_name gin_trgm_ops)",
+              "unique": false,
+              "primary": false,
+              "valid": true
+            },
+            {
+              "name": "ix_companies_bk_registration_number",
+              "method": "btree",
+              "definition_sql": "CREATE INDEX ix_companies_bk_registration_number ON public.companies_bk USING btree (registration_number)",
+              "unique": false,
+              "primary": false,
+              "valid": true
+            }
+          ],
+          "triggers": [],
+          "definition_sql": null
+        },
+        {
+          "schema": "public",
+          "name": "companies_bk2709",
+          "type": "table",
+          "columns": [
+            {
+              "name": "id",
+              "type": "integer",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "name",
+              "type": "text",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "normalized_name",
+              "type": "character varying(512)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "cui",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "registration_number",
+              "type": "character varying(64)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "registration_date",
+              "type": "date",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "euid",
+              "type": "character varying(128)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "legal_form",
+              "type": "character varying(64)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "country",
+              "type": "character varying(128)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "county",
+              "type": "character varying(128)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "locality",
+              "type": "character varying(255)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "street",
+              "type": "character varying(255)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "street_number",
+              "type": "character varying(64)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "building",
+              "type": "character varying(64)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "staircase",
+              "type": "character varying(64)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "floor",
+              "type": "character varying(64)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "apartment",
+              "type": "character varying(64)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "postal_code",
+              "type": "character varying(32)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "sector",
+              "type": "character varying(32)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "address_extra",
+              "type": "text",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "website",
+              "type": "character varying(255)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "parent_company_country",
+              "type": "character varying(128)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "created_at",
+              "type": "timestamp with time zone",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "updated_at",
+              "type": "timestamp with time zone",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "latitude",
+              "type": "double precision",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "longitude",
+              "type": "double precision",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "geocode_score",
+              "type": "double precision",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "geocode_status",
+              "type": "character varying(32)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "geocoded_at",
+              "type": "timestamp with time zone",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "is_active",
+              "type": "boolean",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "stare_verificata_la",
+              "type": "timestamp with time zone",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "caen_principal_status",
+              "type": "character varying(32)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "caen_principal_verificat_la",
+              "type": "timestamp with time zone",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "ultima_data_activa_cunoscuta",
+              "type": "date",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "prima_data_inactiva_cunoscuta",
+              "type": "date",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "fereastra_inchidere_tip",
+              "type": "character varying(32)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "prima_data_radiata_cunoscuta",
+              "type": "date",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            }
+          ],
+          "primary_key": [],
+          "foreign_keys": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "constraints": [],
+          "indexes": [],
+          "triggers": [],
+          "definition_sql": null
+        },
+        {
+          "schema": "public",
+          "name": "company_caen_codes",
+          "type": "table",
+          "columns": [
+            {
+              "name": "id",
+              "type": "integer",
+              "nullable": false,
+              "default": "nextval('company_caen_codes_id_seq'::regclass)",
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "company_id",
+              "type": "integer",
+              "nullable": false,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "caen_code",
+              "type": "character varying(4)",
+              "nullable": false,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "is_principal",
+              "type": "boolean",
+              "nullable": false,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "caen_version",
+              "type": "character varying(32)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "created_at",
+              "type": "timestamp with time zone",
+              "nullable": false,
+              "default": "CURRENT_TIMESTAMP",
+              "identity": null,
+              "generated": null,
+              "collation": null
+            }
+          ],
+          "primary_key": [
+            {
+              "name": "company_caen_codes_pkey",
+              "definition": "PRIMARY KEY (id)"
+            }
+          ],
+          "foreign_keys": [
+            {
+              "name": "company_caen_codes_company_id_fkey",
+              "definition": "FOREIGN KEY (company_id) REFERENCES companies(id) ON DELETE CASCADE"
+            }
+          ],
+          "unique_constraints": [
+            {
+              "name": "uq_company_caen_codes_company_caen",
+              "definition": "UNIQUE (company_id, caen_code)"
+            }
+          ],
+          "check_constraints": [],
+          "constraints": [
+            {
+              "name": "company_caen_codes_caen_code_not_null",
+              "type": "n",
+              "definition": "NOT NULL caen_code",
+              "deferrable": false,
+              "initially_deferred": false,
+              "validated": true
+            },
+            {
+              "name": "company_caen_codes_company_id_fkey",
+              "type": "foreign_key",
+              "definition": "FOREIGN KEY (company_id) REFERENCES companies(id) ON DELETE CASCADE",
+              "deferrable": false,
+              "initially_deferred": false,
+              "validated": true
+            },
+            {
+              "name": "company_caen_codes_company_id_not_null",
+              "type": "n",
+              "definition": "NOT NULL company_id",
+              "deferrable": false,
+              "initially_deferred": false,
+              "validated": true
+            },
+            {
+              "name": "company_caen_codes_created_at_not_null",
+              "type": "n",
+              "definition": "NOT NULL created_at",
+              "deferrable": false,
+              "initially_deferred": false,
+              "validated": true
+            },
+            {
+              "name": "company_caen_codes_id_not_null",
+              "type": "n",
+              "definition": "NOT NULL id",
+              "deferrable": false,
+              "initially_deferred": false,
+              "validated": true
+            },
+            {
+              "name": "company_caen_codes_is_principal_not_null",
+              "type": "n",
+              "definition": "NOT NULL is_principal",
+              "deferrable": false,
+              "initially_deferred": false,
+              "validated": true
+            },
+            {
+              "name": "company_caen_codes_pkey",
+              "type": "primary_key",
+              "definition": "PRIMARY KEY (id)",
+              "deferrable": false,
+              "initially_deferred": false,
+              "validated": true
+            },
+            {
+              "name": "uq_company_caen_codes_company_caen",
+              "type": "unique",
+              "definition": "UNIQUE (company_id, caen_code)",
+              "deferrable": false,
+              "initially_deferred": false,
+              "validated": true
+            }
+          ],
+          "indexes": [
+            {
+              "name": "company_caen_codes_pkey",
+              "method": "btree",
+              "definition_sql": "CREATE UNIQUE INDEX company_caen_codes_pkey ON public.company_caen_codes USING btree (id)",
+              "unique": true,
+              "primary": true,
+              "valid": true
+            },
+            {
+              "name": "ix_company_caen_codes_caen_code",
+              "method": "btree",
+              "definition_sql": "CREATE INDEX ix_company_caen_codes_caen_code ON public.company_caen_codes USING btree (caen_code)",
+              "unique": false,
+              "primary": false,
+              "valid": true
+            },
+            {
+              "name": "ix_company_caen_codes_company_id",
+              "method": "btree",
+              "definition_sql": "CREATE INDEX ix_company_caen_codes_company_id ON public.company_caen_codes USING btree (company_id)",
+              "unique": false,
+              "primary": false,
+              "valid": true
+            },
+            {
+              "name": "uq_company_caen_codes_company_caen",
+              "method": "btree",
+              "definition_sql": "CREATE UNIQUE INDEX uq_company_caen_codes_company_caen ON public.company_caen_codes USING btree (company_id, caen_code)",
+              "unique": true,
+              "primary": false,
+              "valid": true
+            }
+          ],
+          "triggers": [],
+          "definition_sql": null
+        },
+        {
+          "schema": "public",
+          "name": "company_financial_stats",
+          "type": "table",
+          "columns": [
+            {
+              "name": "id",
+              "type": "integer",
+              "nullable": false,
+              "default": "nextval('company_financial_stats_id_seq'::regclass)",
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "an",
+              "type": "integer",
+              "nullable": false,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "camp",
+              "type": "character varying(64)",
+              "nullable": false,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "judet",
+              "type": "character varying(128)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "caen",
+              "type": "character varying(4)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "numar_firme",
+              "type": "integer",
+              "nullable": false,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "suma",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "medie",
+              "type": "double precision",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "mediana",
+              "type": "double precision",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "minim",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "maxim",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "updated_at",
+              "type": "timestamp with time zone",
+              "nullable": false,
+              "default": "CURRENT_TIMESTAMP",
+              "identity": null,
+              "generated": null,
+              "collation": null
+            }
+          ],
+          "primary_key": [
+            {
+              "name": "company_financial_stats_pkey",
+              "definition": "PRIMARY KEY (id)"
+            }
+          ],
+          "foreign_keys": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "constraints": [
+            {
+              "name": "company_financial_stats_an_not_null",
+              "type": "n",
+              "definition": "NOT NULL an",
+              "deferrable": false,
+              "initially_deferred": false,
+              "validated": true
+            },
+            {
+              "name": "company_financial_stats_camp_not_null",
+              "type": "n",
+              "definition": "NOT NULL camp",
+              "deferrable": false,
+              "initially_deferred": false,
+              "validated": true
+            },
+            {
+              "name": "company_financial_stats_id_not_null",
+              "type": "n",
+              "definition": "NOT NULL id",
+              "deferrable": false,
+              "initially_deferred": false,
+              "validated": true
+            },
+            {
+              "name": "company_financial_stats_numar_firme_not_null",
+              "type": "n",
+              "definition": "NOT NULL numar_firme",
+              "deferrable": false,
+              "initially_deferred": false,
+              "validated": true
+            },
+            {
+              "name": "company_financial_stats_pkey",
+              "type": "primary_key",
+              "definition": "PRIMARY KEY (id)",
+              "deferrable": false,
+              "initially_deferred": false,
+              "validated": true
+            },
+            {
+              "name": "company_financial_stats_updated_at_not_null",
+              "type": "n",
+              "definition": "NOT NULL updated_at",
+              "deferrable": false,
+              "initially_deferred": false,
+              "validated": true
+            }
+          ],
+          "indexes": [
+            {
+              "name": "company_financial_stats_pkey",
+              "method": "btree",
+              "definition_sql": "CREATE UNIQUE INDEX company_financial_stats_pkey ON public.company_financial_stats USING btree (id)",
+              "unique": true,
+              "primary": true,
+              "valid": true
+            },
+            {
+              "name": "ix_company_financial_stats_lookup",
+              "method": "btree",
+              "definition_sql": "CREATE INDEX ix_company_financial_stats_lookup ON public.company_financial_stats USING btree (an, camp, judet, caen)",
+              "unique": false,
+              "primary": false,
+              "valid": true
+            }
+          ],
+          "triggers": [],
+          "definition_sql": null
+        },
+        {
+          "schema": "public",
+          "name": "company_financials",
+          "type": "table",
+          "columns": [
+            {
+              "name": "id",
+              "type": "integer",
+              "nullable": false,
+              "default": "nextval('company_financials_id_seq'::regclass)",
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "company_id",
+              "type": "integer",
+              "nullable": false,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "an",
+              "type": "integer",
+              "nullable": false,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "sursa",
+              "type": "character varying(16)",
+              "nullable": false,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "caen",
+              "type": "character varying(4)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "cifra_afaceri",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "venituri_totale",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "cheltuieli_totale",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "profit_brut",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "profit_net",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "capitaluri_total",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "capital_social",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "active_imobilizate_total",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "active_circulante_total",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "stocuri",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "creante",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "casa_conturi",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "datorii",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "provizioane",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "patrimoniul_public",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "patrimoniul_regiei",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "numar_salariati",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "created_at",
+              "type": "timestamp with time zone",
+              "nullable": false,
+              "default": "CURRENT_TIMESTAMP",
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "updated_at",
+              "type": "timestamp with time zone",
+              "nullable": false,
+              "default": "CURRENT_TIMESTAMP",
+              "identity": null,
+              "generated": null,
+              "collation": null
+            }
+          ],
+          "primary_key": [
+            {
+              "name": "company_financials_pkey",
+              "definition": "PRIMARY KEY (id)"
+            }
+          ],
+          "foreign_keys": [
+            {
+              "name": "company_financials_company_id_fkey",
+              "definition": "FOREIGN KEY (company_id) REFERENCES companies(id) ON DELETE CASCADE"
+            }
+          ],
+          "unique_constraints": [
+            {
+              "name": "uq_company_financials_company_an",
+              "definition": "UNIQUE (company_id, an)"
+            }
+          ],
+          "check_constraints": [],
+          "constraints": [
+            {
+              "name": "company_financials_an_not_null",
+              "type": "n",
+              "definition": "NOT NULL an",
+              "deferrable": false,
+              "initially_deferred": false,
+              "validated": true
+            },
+            {
+              "name": "company_financials_company_id_fkey",
+              "type": "foreign_key",
+              "definition": "FOREIGN KEY (company_id) REFERENCES companies(id) ON DELETE CASCADE",
+              "deferrable": false,
+              "initially_deferred": false,
+              "validated": true
+            },
+            {
+              "name": "company_financials_company_id_not_null",
+              "type": "n",
+              "definition": "NOT NULL company_id",
+              "deferrable": false,
+              "initially_deferred": false,
+              "validated": true
+            },
+            {
+              "name": "company_financials_created_at_not_null",
+              "type": "n",
+              "definition": "NOT NULL created_at",
+              "deferrable": false,
+              "initially_deferred": false,
+              "validated": true
+            },
+            {
+              "name": "company_financials_id_not_null",
+              "type": "n",
+              "definition": "NOT NULL id",
+              "deferrable": false,
+              "initially_deferred": false,
+              "validated": true
+            },
+            {
+              "name": "company_financials_pkey",
+              "type": "primary_key",
+              "definition": "PRIMARY KEY (id)",
+              "deferrable": false,
+              "initially_deferred": false,
+              "validated": true
+            },
+            {
+              "name": "company_financials_sursa_not_null",
+              "type": "n",
+              "definition": "NOT NULL sursa",
+              "deferrable": false,
+              "initially_deferred": false,
+              "validated": true
+            },
+            {
+              "name": "company_financials_updated_at_not_null",
+              "type": "n",
+              "definition": "NOT NULL updated_at",
+              "deferrable": false,
+              "initially_deferred": false,
+              "validated": true
+            },
+            {
+              "name": "uq_company_financials_company_an",
+              "type": "unique",
+              "definition": "UNIQUE (company_id, an)",
+              "deferrable": false,
+              "initially_deferred": false,
+              "validated": true
+            }
+          ],
+          "indexes": [
+            {
+              "name": "company_financials_pkey",
+              "method": "btree",
+              "definition_sql": "CREATE UNIQUE INDEX company_financials_pkey ON public.company_financials USING btree (id)",
+              "unique": true,
+              "primary": true,
+              "valid": true
+            },
+            {
+              "name": "ix_company_financials_an",
+              "method": "btree",
+              "definition_sql": "CREATE INDEX ix_company_financials_an ON public.company_financials USING btree (an)",
+              "unique": false,
+              "primary": false,
+              "valid": true
+            },
+            {
+              "name": "ix_company_financials_company_id",
+              "method": "btree",
+              "definition_sql": "CREATE INDEX ix_company_financials_company_id ON public.company_financials USING btree (company_id)",
+              "unique": false,
+              "primary": false,
+              "valid": true
+            },
+            {
+              "name": "uq_company_financials_company_an",
+              "method": "btree",
+              "definition_sql": "CREATE UNIQUE INDEX uq_company_financials_company_an ON public.company_financials USING btree (company_id, an)",
+              "unique": true,
+              "primary": false,
+              "valid": true
+            }
+          ],
+          "triggers": [],
+          "definition_sql": null
+        },
+        {
+          "schema": "public",
+          "name": "company_fiscal_info",
+          "type": "table",
+          "columns": [
+            {
+              "name": "id",
+              "type": "integer",
+              "nullable": false,
+              "default": "nextval('company_fiscal_info_id_seq'::regclass)",
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "company_id",
+              "type": "integer",
+              "nullable": false,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "tva_platitor",
+              "type": "boolean",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "data_inregistrare_fiscala",
+              "type": "date",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "data_radiere_fiscala",
+              "type": "date",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "stare_fiscala",
+              "type": "character varying(64)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "data_stare_fiscala",
+              "type": "date",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "telefon",
+              "type": "character varying(32)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "fax",
+              "type": "character varying(32)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "adresa_fiscala_localitate",
+              "type": "character varying(255)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "adresa_fiscala_judet",
+              "type": "character varying(128)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "adresa_fiscala_strada",
+              "type": "character varying(255)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "adresa_fiscala_numar",
+              "type": "character varying(32)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "adresa_fiscala_detalii",
+              "type": "text",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "cod_postal_fiscal",
+              "type": "character varying(32)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "indicatori_fiscali_raw",
+              "type": "text",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "actualizat_la",
+              "type": "timestamp with time zone",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            }
+          ],
+          "primary_key": [
+            {
+              "name": "company_fiscal_info_pkey",
+              "definition": "PRIMARY KEY (id)"
+            }
+          ],
+          "foreign_keys": [
+            {
+              "name": "company_fiscal_info_company_id_fkey",
+              "definition": "FOREIGN KEY (company_id) REFERENCES companies(id) ON DELETE CASCADE"
+            }
+          ],
+          "unique_constraints": [
+            {
+              "name": "company_fiscal_info_company_id_key",
+              "definition": "UNIQUE (company_id)"
+            }
+          ],
+          "check_constraints": [],
+          "constraints": [
+            {
+              "name": "company_fiscal_info_company_id_fkey",
+              "type": "foreign_key",
+              "definition": "FOREIGN KEY (company_id) REFERENCES companies(id) ON DELETE CASCADE",
+              "deferrable": false,
+              "initially_deferred": false,
+              "validated": true
+            },
+            {
+              "name": "company_fiscal_info_company_id_key",
+              "type": "unique",
+              "definition": "UNIQUE (company_id)",
+              "deferrable": false,
+              "initially_deferred": false,
+              "validated": true
+            },
+            {
+              "name": "company_fiscal_info_company_id_not_null",
+              "type": "n",
+              "definition": "NOT NULL company_id",
+              "deferrable": false,
+              "initially_deferred": false,
+              "validated": true
+            },
+            {
+              "name": "company_fiscal_info_id_not_null",
+              "type": "n",
+              "definition": "NOT NULL id",
+              "deferrable": false,
+              "initially_deferred": false,
+              "validated": true
+            },
+            {
+              "name": "company_fiscal_info_pkey",
+              "type": "primary_key",
+              "definition": "PRIMARY KEY (id)",
+              "deferrable": false,
+              "initially_deferred": false,
+              "validated": true
+            }
+          ],
+          "indexes": [
+            {
+              "name": "company_fiscal_info_company_id_key",
+              "method": "btree",
+              "definition_sql": "CREATE UNIQUE INDEX company_fiscal_info_company_id_key ON public.company_fiscal_info USING btree (company_id)",
+              "unique": true,
+              "primary": false,
+              "valid": true
+            },
+            {
+              "name": "company_fiscal_info_pkey",
+              "method": "btree",
+              "definition_sql": "CREATE UNIQUE INDEX company_fiscal_info_pkey ON public.company_fiscal_info USING btree (id)",
+              "unique": true,
+              "primary": true,
+              "valid": true
+            },
+            {
+              "name": "ix_company_fiscal_info_company_id",
+              "method": "btree",
+              "definition_sql": "CREATE UNIQUE INDEX ix_company_fiscal_info_company_id ON public.company_fiscal_info USING btree (company_id)",
+              "unique": true,
+              "primary": false,
+              "valid": true
+            }
+          ],
+          "triggers": [],
+          "definition_sql": null
+        },
+        {
+          "schema": "public",
+          "name": "company_representatives",
+          "type": "table",
+          "columns": [
+            {
+              "name": "id",
+              "type": "integer",
+              "nullable": false,
+              "default": "nextval('company_representatives_id_seq'::regclass)",
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "company_id",
+              "type": "integer",
+              "nullable": false,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "nume",
+              "type": "text",
+              "nullable": false,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "calitate",
+              "type": "character varying(128)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "data_nasterii",
+              "type": "date",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "localitate_nasterii",
+              "type": "character varying(255)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "judet_nasterii",
+              "type": "character varying(128)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "tara_nasterii",
+              "type": "character varying(128)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "localitate",
+              "type": "character varying(255)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "judet",
+              "type": "character varying(128)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "tara",
+              "type": "character varying(128)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "normalized_name",
+              "type": "text",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "person_identifier",
+              "type": "character varying(64)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            }
+          ],
+          "primary_key": [
+            {
+              "name": "company_representatives_pkey",
+              "definition": "PRIMARY KEY (id)"
+            }
+          ],
+          "foreign_keys": [
+            {
+              "name": "company_representatives_company_id_fkey",
+              "definition": "FOREIGN KEY (company_id) REFERENCES companies(id) ON DELETE CASCADE"
+            }
+          ],
+          "unique_constraints": [
+            {
+              "name": "uq_company_representatives_company_nume_calitate",
+              "definition": "UNIQUE (company_id, nume, calitate)"
+            }
+          ],
+          "check_constraints": [],
+          "constraints": [
+            {
+              "name": "company_representatives_company_id_fkey",
+              "type": "foreign_key",
+              "definition": "FOREIGN KEY (company_id) REFERENCES companies(id) ON DELETE CASCADE",
+              "deferrable": false,
+              "initially_deferred": false,
+              "validated": true
+            },
+            {
+              "name": "company_representatives_company_id_not_null",
+              "type": "n",
+              "definition": "NOT NULL company_id",
+              "deferrable": false,
+              "initially_deferred": false,
+              "validated": true
+            },
+            {
+              "name": "company_representatives_id_not_null",
+              "type": "n",
+              "definition": "NOT NULL id",
+              "deferrable": false,
+              "initially_deferred": false,
+              "validated": true
+            },
+            {
+              "name": "company_representatives_nume_not_null",
+              "type": "n",
+              "definition": "NOT NULL nume",
+              "deferrable": false,
+              "initially_deferred": false,
+              "validated": true
+            },
+            {
+              "name": "company_representatives_pkey",
+              "type": "primary_key",
+              "definition": "PRIMARY KEY (id)",
+              "deferrable": false,
+              "initially_deferred": false,
+              "validated": true
+            },
+            {
+              "name": "uq_company_representatives_company_nume_calitate",
+              "type": "unique",
+              "definition": "UNIQUE (company_id, nume, calitate)",
+              "deferrable": false,
+              "initially_deferred": false,
+              "validated": true
+            }
+          ],
+          "indexes": [
+            {
+              "name": "company_representatives_pkey",
+              "method": "btree",
+              "definition_sql": "CREATE UNIQUE INDEX company_representatives_pkey ON public.company_representatives USING btree (id)",
+              "unique": true,
+              "primary": true,
+              "valid": true
+            },
+            {
+              "name": "ix_company_representatives_calitate_lower",
+              "method": "btree",
+              "definition_sql": "CREATE INDEX ix_company_representatives_calitate_lower ON public.company_representatives USING btree (lower((calitate)::text))",
+              "unique": false,
+              "primary": false,
+              "valid": true
+            },
+            {
+              "name": "ix_company_representatives_company_id",
+              "method": "btree",
+              "definition_sql": "CREATE INDEX ix_company_representatives_company_id ON public.company_representatives USING btree (company_id)",
+              "unique": false,
+              "primary": false,
+              "valid": true
+            },
+            {
+              "name": "ix_company_representatives_normalized_name",
+              "method": "btree",
+              "definition_sql": "CREATE INDEX ix_company_representatives_normalized_name ON public.company_representatives USING btree (normalized_name)",
+              "unique": false,
+              "primary": false,
+              "valid": true
+            },
+            {
+              "name": "ix_company_representatives_nume",
+              "method": "btree",
+              "definition_sql": "CREATE INDEX ix_company_representatives_nume ON public.company_representatives USING btree (nume)",
+              "unique": false,
+              "primary": false,
+              "valid": true
+            },
+            {
+              "name": "ix_company_representatives_nume_trgm",
+              "method": "gin",
+              "definition_sql": "CREATE INDEX ix_company_representatives_nume_trgm ON public.company_representatives USING gin (nume gin_trgm_ops)",
+              "unique": false,
+              "primary": false,
+              "valid": true
+            },
+            {
+              "name": "ix_company_representatives_person_identifier",
+              "method": "btree",
+              "definition_sql": "CREATE INDEX ix_company_representatives_person_identifier ON public.company_representatives USING btree (person_identifier)",
+              "unique": false,
+              "primary": false,
+              "valid": true
+            },
+            {
+              "name": "uq_company_representatives_company_nume_calitate",
+              "method": "btree",
+              "definition_sql": "CREATE UNIQUE INDEX uq_company_representatives_company_nume_calitate ON public.company_representatives USING btree (company_id, nume, calitate)",
+              "unique": true,
+              "primary": false,
+              "valid": true
+            }
+          ],
+          "triggers": [],
+          "definition_sql": null
+        },
+        {
+          "schema": "public",
+          "name": "geography_columns",
+          "type": "view",
+          "columns": [
+            {
+              "name": "f_table_catalog",
+              "type": "name",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "C"
+            },
+            {
+              "name": "f_table_schema",
+              "type": "name",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "C"
+            },
+            {
+              "name": "f_table_name",
+              "type": "name",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "C"
+            },
+            {
+              "name": "f_geography_column",
+              "type": "name",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "C"
+            },
+            {
+              "name": "coord_dimension",
+              "type": "integer",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "srid",
+              "type": "integer",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "type",
+              "type": "text",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            }
+          ],
+          "primary_key": [],
+          "foreign_keys": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "constraints": [],
+          "indexes": [],
+          "triggers": [],
+          "definition_sql": " SELECT current_database() AS f_table_catalog,\n    n.nspname AS f_table_schema,\n    c.relname AS f_table_name,\n    a.attname AS f_geography_column,\n    postgis_typmod_dims(a.atttypmod) AS coord_dimension,\n    postgis_typmod_srid(a.atttypmod) AS srid,\n    postgis_typmod_type(a.atttypmod) AS type\n   FROM pg_class c,\n    pg_attribute a,\n    pg_type t,\n    pg_namespace n\n  WHERE t.typname = 'geography'::name AND a.attisdropped = false AND a.atttypid = t.oid AND a.attrelid = c.oid AND c.relnamespace = n.oid AND (c.relkind = ANY (ARRAY['r'::\"char\", 'v'::\"char\", 'm'::\"char\", 'f'::\"char\", 'p'::\"char\"])) AND NOT pg_is_other_temp_schema(c.relnamespace) AND has_table_privilege(c.oid, 'SELECT'::text);"
+        },
+        {
+          "schema": "public",
+          "name": "geometry_columns",
+          "type": "view",
+          "columns": [
+            {
+              "name": "f_table_catalog",
+              "type": "character varying(256)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "C"
+            },
+            {
+              "name": "f_table_schema",
+              "type": "name",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "C"
+            },
+            {
+              "name": "f_table_name",
+              "type": "name",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "C"
+            },
+            {
+              "name": "f_geometry_column",
+              "type": "name",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "C"
+            },
+            {
+              "name": "coord_dimension",
+              "type": "integer",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "srid",
+              "type": "integer",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "type",
+              "type": "character varying(30)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            }
+          ],
+          "primary_key": [],
+          "foreign_keys": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "constraints": [],
+          "indexes": [],
+          "triggers": [],
+          "definition_sql": " SELECT current_database()::character varying(256) AS f_table_catalog,\n    n.nspname AS f_table_schema,\n    c.relname AS f_table_name,\n    a.attname AS f_geometry_column,\n    COALESCE(postgis_typmod_dims(a.atttypmod), sn.ndims, 2) AS coord_dimension,\n    COALESCE(NULLIF(postgis_typmod_srid(a.atttypmod), 0), sr.srid, 0) AS srid,\n    replace(replace(COALESCE(NULLIF(upper(postgis_typmod_type(a.atttypmod)), 'GEOMETRY'::text), st.type, 'GEOMETRY'::text), 'ZM'::text, ''::text), 'Z'::text, ''::text)::character varying(30) AS type\n   FROM pg_class c\n     JOIN pg_attribute a ON a.attrelid = c.oid AND NOT a.attisdropped\n     JOIN pg_namespace n ON c.relnamespace = n.oid\n     JOIN pg_type t ON a.atttypid = t.oid\n     LEFT JOIN ( SELECT s.connamespace,\n            s.conrelid,\n            s.conkey,\n            (regexp_match(s.consrc, 'geometrytype\\(\\w+\\)\\s*=\\s*''(\\w+)'''::text, 'i'::text))[1] AS type\n           FROM ( SELECT pg_constraint.connamespace,\n                    pg_constraint.conrelid,\n                    pg_constraint.conkey,\n                    pg_get_constraintdef(pg_constraint.oid) AS consrc\n                   FROM pg_constraint) s\n          WHERE s.consrc ~* 'geometrytype\\(\\w+\\)\\s*=\\s*''\\w+'''::text) st ON st.connamespace = n.oid AND st.conrelid = c.oid AND (a.attnum = ANY (st.conkey))\n     LEFT JOIN ( SELECT s.connamespace,\n            s.conrelid,\n            s.conkey,\n            (regexp_match(s.consrc, 'ndims\\(\\w+\\)\\s*=\\s*(\\d+)'::text, 'i'::text))[1]::integer AS ndims\n           FROM ( SELECT pg_constraint.connamespace,\n                    pg_constraint.conrelid,\n                    pg_constraint.conkey,\n                    pg_get_constraintdef(pg_constraint.oid) AS consrc\n                   FROM pg_constraint) s\n          WHERE s.consrc ~* 'ndims\\(\\w+\\)\\s*=\\s*\\d+'::text) sn ON sn.connamespace = n.oid AND sn.conrelid = c.oid AND (a.attnum = ANY (sn.conkey))\n     LEFT JOIN ( SELECT s.connamespace,\n            s.conrelid,\n            s.conkey,\n            (regexp_match(s.consrc, 'srid\\(\\w+\\)\\s*=\\s*(\\d+)'::text, 'i'::text))[1]::integer AS srid\n           FROM ( SELECT pg_constraint.connamespace,\n                    pg_constraint.conrelid,\n                    pg_constraint.conkey,\n                    pg_get_constraintdef(pg_constraint.oid) AS consrc\n                   FROM pg_constraint) s\n          WHERE s.consrc ~* 'srid\\(\\w+\\)\\s*=\\s*\\d+'::text) sr ON sr.connamespace = n.oid AND sr.conrelid = c.oid AND (a.attnum = ANY (sr.conkey))\n  WHERE (c.relkind = ANY (ARRAY['r'::\"char\", 'v'::\"char\", 'm'::\"char\", 'f'::\"char\", 'p'::\"char\"])) AND NOT c.relname = 'raster_columns'::name AND t.typname = 'geometry'::name AND NOT pg_is_other_temp_schema(c.relnamespace) AND has_table_privilege(c.oid, 'SELECT'::text);"
+        },
+        {
+          "schema": "public",
+          "name": "localities",
+          "type": "table",
+          "columns": [
+            {
+              "name": "gid",
+              "type": "integer",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "nume_uat",
+              "type": "character varying(254)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "natlevname",
+              "type": "character varying(254)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "natcode",
+              "type": "character varying(254)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "centroid_geom",
+              "type": "geometry(Point,4326)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "judet",
+              "type": "character varying(80)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            }
+          ],
+          "primary_key": [],
+          "foreign_keys": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "constraints": [],
+          "indexes": [],
+          "triggers": [],
+          "definition_sql": null
+        },
+        {
+          "schema": "public",
+          "name": "pop107d",
+          "type": "table",
+          "columns": [
+            {
+              "name": "id",
+              "type": "bigint",
+              "nullable": false,
+              "default": null,
+              "identity": "a",
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "varsta_grupe",
+              "type": "character varying(100)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "sexe",
+              "type": "character varying(30)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "judete",
+              "type": "character varying(100)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "localitati",
+              "type": "character varying(200)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "ani",
+              "type": "character varying(30)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "um",
+              "type": "character varying(50)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "valoare",
+              "type": "numeric",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "valoare_confidential",
+              "type": "boolean",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "judete_nivel",
+              "type": "character varying(30)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "localitati_siruta",
+              "type": "character varying(10)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "localitati_nivel",
+              "type": "character varying(30)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "localitati_tip",
+              "type": "character varying(50)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "localitati_nume",
+              "type": "character varying(200)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "ani_an",
+              "type": "integer",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            }
+          ],
+          "primary_key": [
+            {
+              "name": "pop107d_pkey",
+              "definition": "PRIMARY KEY (id)"
+            }
+          ],
+          "foreign_keys": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "constraints": [
+            {
+              "name": "pop107d_id_not_null",
+              "type": "n",
+              "definition": "NOT NULL id",
+              "deferrable": false,
+              "initially_deferred": false,
+              "validated": true
+            },
+            {
+              "name": "pop107d_pkey",
+              "type": "primary_key",
+              "definition": "PRIMARY KEY (id)",
+              "deferrable": false,
+              "initially_deferred": false,
+              "validated": true
+            }
+          ],
+          "indexes": [
+            {
+              "name": "idx_pop107d_an",
+              "method": "btree",
+              "definition_sql": "CREATE INDEX idx_pop107d_an ON public.pop107d USING btree (ani_an)",
+              "unique": false,
+              "primary": false,
+              "valid": true
+            },
+            {
+              "name": "idx_pop107d_siruta",
+              "method": "btree",
+              "definition_sql": "CREATE INDEX idx_pop107d_siruta ON public.pop107d USING btree (localitati_siruta)",
+              "unique": false,
+              "primary": false,
+              "valid": true
+            },
+            {
+              "name": "idx_pop107d_siruta_an",
+              "method": "btree",
+              "definition_sql": "CREATE INDEX idx_pop107d_siruta_an ON public.pop107d USING btree (localitati_siruta, ani_an)",
+              "unique": false,
+              "primary": false,
+              "valid": true
+            },
+            {
+              "name": "pop107d_pkey",
+              "method": "btree",
+              "definition_sql": "CREATE UNIQUE INDEX pop107d_pkey ON public.pop107d USING btree (id)",
+              "unique": true,
+              "primary": true,
+              "valid": true
+            }
+          ],
+          "triggers": [],
+          "definition_sql": null
+        },
+        {
+          "schema": "public",
+          "name": "population_uat",
+          "type": "table",
+          "columns": [
+            {
+              "name": "siruta",
+              "type": "integer",
+              "nullable": false,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "name",
+              "type": "character varying(200)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "uat_type",
+              "type": "character varying(50)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "county",
+              "type": "character varying(100)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "population_2011",
+              "type": "integer",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "population_2021",
+              "type": "integer",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "change_abs",
+              "type": "integer",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "change_pct",
+              "type": "numeric(8,2)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            }
+          ],
+          "primary_key": [
+            {
+              "name": "population_uat_pkey",
+              "definition": "PRIMARY KEY (siruta)"
+            }
+          ],
+          "foreign_keys": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "constraints": [
+            {
+              "name": "population_uat_pkey",
+              "type": "primary_key",
+              "definition": "PRIMARY KEY (siruta)",
+              "deferrable": false,
+              "initially_deferred": false,
+              "validated": true
+            },
+            {
+              "name": "population_uat_siruta_not_null",
+              "type": "n",
+              "definition": "NOT NULL siruta",
+              "deferrable": false,
+              "initially_deferred": false,
+              "validated": true
+            }
+          ],
+          "indexes": [
+            {
+              "name": "idx_population_uat_county",
+              "method": "btree",
+              "definition_sql": "CREATE INDEX idx_population_uat_county ON public.population_uat USING btree (county)",
+              "unique": false,
+              "primary": false,
+              "valid": true
+            },
+            {
+              "name": "population_uat_pkey",
+              "method": "btree",
+              "definition_sql": "CREATE UNIQUE INDEX population_uat_pkey ON public.population_uat USING btree (siruta)",
+              "unique": true,
+              "primary": true,
+              "valid": true
+            }
+          ],
+          "triggers": [],
+          "definition_sql": null
+        },
+        {
+          "schema": "public",
+          "name": "spatial_ref_sys",
+          "type": "table",
+          "columns": [
+            {
+              "name": "srid",
+              "type": "integer",
+              "nullable": false,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "auth_name",
+              "type": "character varying(256)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "auth_srid",
+              "type": "integer",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "srtext",
+              "type": "character varying(2048)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "proj4text",
+              "type": "character varying(2048)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            }
+          ],
+          "primary_key": [
+            {
+              "name": "spatial_ref_sys_pkey",
+              "definition": "PRIMARY KEY (srid)"
+            }
+          ],
+          "foreign_keys": [],
+          "unique_constraints": [],
+          "check_constraints": [
+            {
+              "name": "spatial_ref_sys_srid_check",
+              "expression": "CHECK (srid > 0 AND srid <= 998999)"
+            }
+          ],
+          "constraints": [
+            {
+              "name": "spatial_ref_sys_pkey",
+              "type": "primary_key",
+              "definition": "PRIMARY KEY (srid)",
+              "deferrable": false,
+              "initially_deferred": false,
+              "validated": true
+            },
+            {
+              "name": "spatial_ref_sys_srid_check",
+              "type": "check",
+              "definition": "CHECK (srid > 0 AND srid <= 998999)",
+              "deferrable": false,
+              "initially_deferred": false,
+              "validated": true
+            },
+            {
+              "name": "spatial_ref_sys_srid_not_null",
+              "type": "n",
+              "definition": "NOT NULL srid",
+              "deferrable": false,
+              "initially_deferred": false,
+              "validated": true
+            }
+          ],
+          "indexes": [
+            {
+              "name": "spatial_ref_sys_pkey",
+              "method": "btree",
+              "definition_sql": "CREATE UNIQUE INDEX spatial_ref_sys_pkey ON public.spatial_ref_sys USING btree (srid)",
+              "unique": true,
+              "primary": true,
+              "valid": true
+            }
+          ],
+          "triggers": [],
+          "definition_sql": null
+        },
+        {
+          "schema": "public",
+          "name": "statistici_comparative",
+          "type": "table",
+          "columns": [
+            {
+              "name": "siruta",
+              "type": "character varying(254)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "uat",
+              "type": "character varying(254)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "an",
+              "type": "integer",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "nr_firme",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "cifra_afaceri",
+              "type": "numeric",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "profit_net",
+              "type": "numeric",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "salariati",
+              "type": "numeric",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "cifra_afaceri_medie_firma",
+              "type": "numeric",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "profit_mediu_firma",
+              "type": "numeric",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "salariati_per_firma",
+              "type": "numeric",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "marja_profit_pct",
+              "type": "numeric",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "geom",
+              "type": "geometry",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "geom_4326",
+              "type": "geometry(MultiPolygon,4326)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            }
+          ],
+          "primary_key": [],
+          "foreign_keys": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "constraints": [],
+          "indexes": [],
+          "triggers": [],
+          "definition_sql": null
+        },
+        {
+          "schema": "public",
+          "name": "uat4326_export",
+          "type": "table",
+          "columns": [
+            {
+              "name": "id",
+              "type": "double precision",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "natlevel",
+              "type": "character varying(254)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "natlevname",
+              "type": "character varying(254)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "natcode",
+              "type": "character varying(254)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "name",
+              "type": "character varying(254)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "wkb_geometry",
+              "type": "geometry",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "name_en",
+              "type": "text",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "judet",
+              "type": "character varying(80)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "countyid",
+              "type": "numeric",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            }
+          ],
+          "primary_key": [],
+          "foreign_keys": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "constraints": [],
+          "indexes": [],
+          "triggers": [],
+          "definition_sql": null
+        },
+        {
+          "schema": "tema2026",
+          "name": "economic_brasov_uat",
+          "type": "table",
+          "columns": [
+            {
+              "name": "siruta",
+              "type": "character varying(254)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "uat",
+              "type": "character varying(254)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "an",
+              "type": "integer",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "nr_firme",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "cifra_afaceri",
+              "type": "numeric",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "profit_net",
+              "type": "numeric",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "salariati",
+              "type": "numeric",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            }
+          ],
+          "primary_key": [],
+          "foreign_keys": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "constraints": [],
+          "indexes": [],
+          "triggers": [],
+          "definition_sql": null
+        },
+        {
+          "schema": "tema2026",
+          "name": "economic_dorna_uat",
+          "type": "table",
+          "columns": [
+            {
+              "name": "siruta",
+              "type": "character varying(254)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "uat",
+              "type": "character varying(254)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "an",
+              "type": "integer",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "nr_firme",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "cifra_afaceri",
+              "type": "numeric",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "profit_net",
+              "type": "numeric",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "salariati",
+              "type": "numeric",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            }
+          ],
+          "primary_key": [],
+          "foreign_keys": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "constraints": [],
+          "indexes": [],
+          "triggers": [],
+          "definition_sql": null
+        },
+        {
+          "schema": "tema2026",
+          "name": "firme_2021_fara_2024",
+          "type": "table",
+          "columns": [
+            {
+              "name": "company_id",
+              "type": "integer",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "firma",
+              "type": "text",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "cui",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "county",
+              "type": "character varying(128)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "locality",
+              "type": "character varying(255)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "uat",
+              "type": "character varying(254)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "siruta",
+              "type": "character varying(254)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "zona",
+              "type": "character varying(20)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "latitude",
+              "type": "double precision",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "longitude",
+              "type": "double precision",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "geom",
+              "type": "geometry(Point,4326)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "cifra_afaceri_2021",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "profit_net_2021",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "salariati_2021",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            }
+          ],
+          "primary_key": [],
+          "foreign_keys": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "constraints": [],
+          "indexes": [],
+          "triggers": [],
+          "definition_sql": null
+        },
+        {
+          "schema": "tema2026",
+          "name": "firme_2024_fara_2021",
+          "type": "table",
+          "columns": [
+            {
+              "name": "company_id",
+              "type": "integer",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "firma",
+              "type": "text",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "cui",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "county",
+              "type": "character varying(128)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "locality",
+              "type": "character varying(255)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "uat",
+              "type": "character varying(254)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "siruta",
+              "type": "character varying(254)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "zona",
+              "type": "character varying(20)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "latitude",
+              "type": "double precision",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "longitude",
+              "type": "double precision",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "geom",
+              "type": "geometry(Point,4326)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "cifra_afaceri_2024",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "profit_net_2024",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "salariati_2024",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            }
+          ],
+          "primary_key": [],
+          "foreign_keys": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "constraints": [],
+          "indexes": [],
+          "triggers": [],
+          "definition_sql": null
+        },
+        {
+          "schema": "tema2026",
+          "name": "firme_bazinul_dornelor",
+          "type": "table",
+          "columns": [
+            {
+              "name": "company_id",
+              "type": "integer",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "firma",
+              "type": "text",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "cui",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "registration_number",
+              "type": "character varying(64)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "registration_date",
+              "type": "date",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "legal_form",
+              "type": "character varying(64)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "county",
+              "type": "character varying(128)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "locality",
+              "type": "character varying(255)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "street",
+              "type": "character varying(255)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "street_number",
+              "type": "character varying(64)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "uat",
+              "type": "character varying(254)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "uat_natcode",
+              "type": "character varying(254)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "latitude",
+              "type": "double precision",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "longitude",
+              "type": "double precision",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "is_active",
+              "type": "boolean",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "geocode_score",
+              "type": "double precision",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "geocode_status",
+              "type": "character varying(32)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "geom",
+              "type": "geometry",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            }
+          ],
+          "primary_key": [],
+          "foreign_keys": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "constraints": [],
+          "indexes": [],
+          "triggers": [],
+          "definition_sql": null
+        },
+        {
+          "schema": "tema2026",
+          "name": "firme_bazinul_dornelor_2024",
+          "type": "table",
+          "columns": [
+            {
+              "name": "company_id",
+              "type": "integer",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "firma",
+              "type": "text",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "cui",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "county",
+              "type": "character varying(128)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "locality",
+              "type": "character varying(255)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "uat",
+              "type": "character varying(254)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "uat_natcode",
+              "type": "character varying(254)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "an",
+              "type": "integer",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "sursa",
+              "type": "character varying(16)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "caen",
+              "type": "character varying(4)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "cifra_afaceri",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "venituri_totale",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "cheltuieli_totale",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "profit_brut",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "profit_net",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "numar_salariati",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "latitude",
+              "type": "double precision",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "longitude",
+              "type": "double precision",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "geom",
+              "type": "geometry",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            }
+          ],
+          "primary_key": [],
+          "foreign_keys": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "constraints": [],
+          "indexes": [],
+          "triggers": [],
+          "definition_sql": null
+        },
+        {
+          "schema": "tema2026",
+          "name": "firme_brasov_metropolitana_2024",
+          "type": "table",
+          "columns": [
+            {
+              "name": "company_id",
+              "type": "integer",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "firma",
+              "type": "text",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "cui",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "county",
+              "type": "character varying(128)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "locality",
+              "type": "character varying(255)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "uat",
+              "type": "character varying(254)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "uat_natcode",
+              "type": "character varying(254)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "an",
+              "type": "integer",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "sursa",
+              "type": "character varying(16)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "caen",
+              "type": "character varying(4)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "cifra_afaceri",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "venituri_totale",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "cheltuieli_totale",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "profit_brut",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "profit_net",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "numar_salariati",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "latitude",
+              "type": "double precision",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "longitude",
+              "type": "double precision",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "geom",
+              "type": "geometry",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            }
+          ],
+          "primary_key": [],
+          "foreign_keys": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "constraints": [],
+          "indexes": [],
+          "triggers": [],
+          "definition_sql": null
+        },
+        {
+          "schema": "tema2026",
+          "name": "firme_economic_2021_2024",
+          "type": "table",
+          "columns": [
+            {
+              "name": "company_id",
+              "type": "integer",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "firma",
+              "type": "text",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "cui",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "registration_number",
+              "type": "character varying(64)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "registration_date",
+              "type": "date",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "legal_form",
+              "type": "character varying(64)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "county",
+              "type": "character varying(128)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "locality",
+              "type": "character varying(255)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "latitude",
+              "type": "double precision",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "longitude",
+              "type": "double precision",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "is_active",
+              "type": "boolean",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "geocode_score",
+              "type": "double precision",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "geocode_status",
+              "type": "character varying(32)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "an",
+              "type": "integer",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "sursa",
+              "type": "character varying(16)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "caen",
+              "type": "character varying(4)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "cifra_afaceri",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "venituri_totale",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "cheltuieli_totale",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "profit_brut",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "profit_net",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "capitaluri_total",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "capital_social",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "active_imobilizate_total",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "active_circulante_total",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "stocuri",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "creante",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "casa_conturi",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "datorii",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "provizioane",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "numar_salariati",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "geom",
+              "type": "geometry(Point,4326)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            }
+          ],
+          "primary_key": [],
+          "foreign_keys": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "constraints": [],
+          "indexes": [
+            {
+              "name": "idx_firme_economic_2021_2024_geom",
+              "method": "gist",
+              "definition_sql": "CREATE INDEX idx_firme_economic_2021_2024_geom ON tema2026.firme_economic_2021_2024 USING gist (geom)",
+              "unique": false,
+              "primary": false,
+              "valid": true
+            },
+            {
+              "name": "idx_firme_economic_an",
+              "method": "btree",
+              "definition_sql": "CREATE INDEX idx_firme_economic_an ON tema2026.firme_economic_2021_2024 USING btree (an)",
+              "unique": false,
+              "primary": false,
+              "valid": true
+            },
+            {
+              "name": "idx_firme_economic_cui",
+              "method": "btree",
+              "definition_sql": "CREATE INDEX idx_firme_economic_cui ON tema2026.firme_economic_2021_2024 USING btree (cui)",
+              "unique": false,
+              "primary": false,
+              "valid": true
+            },
+            {
+              "name": "idx_firme_economic_geom",
+              "method": "gist",
+              "definition_sql": "CREATE INDEX idx_firme_economic_geom ON tema2026.firme_economic_2021_2024 USING gist (geom)",
+              "unique": false,
+              "primary": false,
+              "valid": true
+            }
+          ],
+          "triggers": [],
+          "definition_sql": null
+        },
+        {
+          "schema": "tema2026",
+          "name": "firme_zone_cu_date",
+          "type": "table",
+          "columns": [
+            {
+              "name": "company_id",
+              "type": "integer",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "firma",
+              "type": "text",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "cui",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "registration_number",
+              "type": "character varying(64)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "registration_date",
+              "type": "date",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "legal_form",
+              "type": "character varying(64)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "county",
+              "type": "character varying(128)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "locality",
+              "type": "character varying(255)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "latitude",
+              "type": "double precision",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "longitude",
+              "type": "double precision",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "is_active",
+              "type": "boolean",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "geocode_score",
+              "type": "double precision",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "geocode_status",
+              "type": "character varying(32)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "an",
+              "type": "integer",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "sursa",
+              "type": "character varying(16)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "caen",
+              "type": "character varying(4)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "cifra_afaceri",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "venituri_totale",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "cheltuieli_totale",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "profit_brut",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "profit_net",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "capitaluri_total",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "capital_social",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "active_imobilizate_total",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "active_circulante_total",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "stocuri",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "creante",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "casa_conturi",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "datorii",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "provizioane",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "numar_salariati",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "geom",
+              "type": "geometry(Point,4326)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "uat",
+              "type": "character varying(254)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "siruta",
+              "type": "character varying(254)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "zona",
+              "type": "character varying(20)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            }
+          ],
+          "primary_key": [],
+          "foreign_keys": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "constraints": [],
+          "indexes": [],
+          "triggers": [],
+          "definition_sql": null
+        },
+        {
+          "schema": "tema2026",
+          "name": "firme_zone_fara_date",
+          "type": "table",
+          "columns": [
+            {
+              "name": "company_id",
+              "type": "integer",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "firma",
+              "type": "text",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "cui",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "registration_number",
+              "type": "character varying(64)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "registration_date",
+              "type": "date",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "legal_form",
+              "type": "character varying(64)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "county",
+              "type": "character varying(128)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "locality",
+              "type": "character varying(255)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "latitude",
+              "type": "double precision",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "longitude",
+              "type": "double precision",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "is_active",
+              "type": "boolean",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "geocode_score",
+              "type": "double precision",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "geocode_status",
+              "type": "character varying(32)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "an",
+              "type": "integer",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "sursa",
+              "type": "character varying(16)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "caen",
+              "type": "character varying(4)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "cifra_afaceri",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "venituri_totale",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "cheltuieli_totale",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "profit_brut",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "profit_net",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "capitaluri_total",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "capital_social",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "active_imobilizate_total",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "active_circulante_total",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "stocuri",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "creante",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "casa_conturi",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "datorii",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "provizioane",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "numar_salariati",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "geom",
+              "type": "geometry(Point,4326)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "uat",
+              "type": "character varying(254)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "siruta",
+              "type": "character varying(254)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "zona",
+              "type": "character varying(20)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            }
+          ],
+          "primary_key": [],
+          "foreign_keys": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "constraints": [],
+          "indexes": [],
+          "triggers": [],
+          "definition_sql": null
+        },
+        {
+          "schema": "tema2026",
+          "name": "statistici_firme_brasov",
+          "type": "table",
+          "columns": [
+            {
+              "name": "siruta",
+              "type": "character varying(254)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "uat",
+              "type": "character varying(254)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "total_firme",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "firme_ambii_ani",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "firme_doar_2021",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "firme_doar_2024",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            }
+          ],
+          "primary_key": [],
+          "foreign_keys": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "constraints": [],
+          "indexes": [],
+          "triggers": [],
+          "definition_sql": null
+        },
+        {
+          "schema": "tema2026",
+          "name": "statistici_firme_dorna",
+          "type": "table",
+          "columns": [
+            {
+              "name": "siruta",
+              "type": "character varying(254)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "uat",
+              "type": "character varying(254)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "total_firme",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "firme_ambii_ani",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "firme_doar_2021",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "firme_doar_2024",
+              "type": "bigint",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            }
+          ],
+          "primary_key": [],
+          "foreign_keys": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "constraints": [],
+          "indexes": [],
+          "triggers": [],
+          "definition_sql": null
+        },
+        {
+          "schema": "tema2026",
+          "name": "zonemetro",
+          "type": "table",
+          "columns": [
+            {
+              "name": "id",
+              "type": "double precision",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "natlevel",
+              "type": "character varying(254)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "natlevname",
+              "type": "character varying(254)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "natcode",
+              "type": "character varying(254)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "name",
+              "type": "character varying(254)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "wkb_geometry",
+              "type": "geometry",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "name_en",
+              "type": "text",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "judet",
+              "type": "character varying(80)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "countyid",
+              "type": "numeric",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            },
+            {
+              "name": "zona",
+              "type": "character varying(20)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": "default"
+            },
+            {
+              "name": "geom_4326",
+              "type": "geometry(MultiPolygon,4326)",
+              "nullable": true,
+              "default": null,
+              "identity": null,
+              "generated": null,
+              "collation": null
+            }
+          ],
+          "primary_key": [],
+          "foreign_keys": [],
+          "unique_constraints": [],
+          "check_constraints": [],
+          "constraints": [],
+          "indexes": [
+            {
+              "name": "idx_zonemetro_geom",
+              "method": "gist",
+              "definition_sql": "CREATE INDEX idx_zonemetro_geom ON tema2026.zonemetro USING gist (wkb_geometry)",
+              "unique": false,
+              "primary": false,
+              "valid": true
+            }
+          ],
+          "triggers": [],
+          "definition_sql": null
+        }
+      ],
+      "sequences": [
+        {
+          "schema": "public",
+          "name": "companies_id_seq",
+          "type": "integer",
+          "start": 1,
+          "increment": 1,
+          "minimum": 1,
+          "maximum": 2147483647,
+          "cache": 1,
+          "cycle": false,
+          "owned_by": {
+            "schema": "public",
+            "table": "companies_bk",
+            "column": "id"
+          }
+        },
+        {
+          "schema": "public",
+          "name": "company_caen_codes_id_seq",
+          "type": "integer",
+          "start": 1,
+          "increment": 1,
+          "minimum": 1,
+          "maximum": 2147483647,
+          "cache": 1,
+          "cycle": false,
+          "owned_by": {
+            "schema": "public",
+            "table": "company_caen_codes",
+            "column": "id"
+          }
+        },
+        {
+          "schema": "public",
+          "name": "company_financial_stats_id_seq",
+          "type": "integer",
+          "start": 1,
+          "increment": 1,
+          "minimum": 1,
+          "maximum": 2147483647,
+          "cache": 1,
+          "cycle": false,
+          "owned_by": {
+            "schema": "public",
+            "table": "company_financial_stats",
+            "column": "id"
+          }
+        },
+        {
+          "schema": "public",
+          "name": "company_financials_id_seq",
+          "type": "integer",
+          "start": 1,
+          "increment": 1,
+          "minimum": 1,
+          "maximum": 2147483647,
+          "cache": 1,
+          "cycle": false,
+          "owned_by": {
+            "schema": "public",
+            "table": "company_financials",
+            "column": "id"
+          }
+        },
+        {
+          "schema": "public",
+          "name": "company_fiscal_info_id_seq",
+          "type": "integer",
+          "start": 1,
+          "increment": 1,
+          "minimum": 1,
+          "maximum": 2147483647,
+          "cache": 1,
+          "cycle": false,
+          "owned_by": {
+            "schema": "public",
+            "table": "company_fiscal_info",
+            "column": "id"
+          }
+        },
+        {
+          "schema": "public",
+          "name": "company_representatives_id_seq",
+          "type": "integer",
+          "start": 1,
+          "increment": 1,
+          "minimum": 1,
+          "maximum": 2147483647,
+          "cache": 1,
+          "cycle": false,
+          "owned_by": {
+            "schema": "public",
+            "table": "company_representatives",
+            "column": "id"
+          }
+        },
+        {
+          "schema": "public",
+          "name": "pop107d_id_seq",
+          "type": "bigint",
+          "start": 1,
+          "increment": 1,
+          "minimum": 1,
+          "maximum": 9223372036854775807,
+          "cache": 1,
+          "cycle": false,
+          "owned_by": {
+            "schema": "public",
+            "table": "pop107d",
+            "column": "id"
+          }
+        }
+      ],
+      "extensions": [
+        {
+          "name": "pg_trgm",
+          "version": "1.6"
+        },
+        {
+          "name": "pgcrypto",
+          "version": "1.4"
+        },
+        {
+          "name": "plpgsql",
+          "version": "1.0"
+        },
+        {
+          "name": "postgis",
+          "version": "3.6.1"
+        },
+        {
+          "name": "unaccent",
+          "version": "1.1"
+        }
+      ]
+    }
+  ]
+}

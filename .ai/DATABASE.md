@@ -1,63 +1,70 @@
-# Database reference
+# Database architecture and runtime schemas
 
-## Evidence and limits
+## Runtime evidence
 
-This document describes DDL and model declarations in source (`scripts/*`, `auth.py`, and
-`routers/company_models.py`). It does **not** assert the live PostgreSQL schema, data counts,
-extensions, applied manual migrations, or current contents of any SQLite file. SQLite schemas can
-vary by which initialization functions have run; PostgreSQL can also contain historical columns
-or indexes. Confirm runtime state against the target database before a migration or data operation.
+The machine-readable catalogs in [`schemas/sqlite.json`](schemas/sqlite.json) and
+[`schemas/postgresql.json`](schemas/postgresql.json) were generated on 2026-12-31 by
+[`../scripts/export_database_schemas.py`](../scripts/export_database_schemas.py). The exporter
+used SQLite read-only mode and PostgreSQL catalog queries in a read-only transaction. It queried
+no application rows and includes no credentials or connection strings.
 
-## SQLite
+- SQLite: configured `caen.db`; 24 runtime tables/views (including R-Tree support tables).
+- PostgreSQL: configured database `companies`; schemas `public` and `tema2026`; 29 runtime
+  tables/views visible to the configured role.
+- PostgreSQL version and all inspected columns, defaults, constraints, indexes, triggers,
+  sequences, views and extensions are in the JSON catalog. SQLite includes declared SQL,
+  `table_xinfo`, foreign keys, unique indexes, checks, triggers and index terms.
+- These are snapshots of the runtime databases visible at generation time, not a promise that a
+  different deployment has the same schema. Regenerate after schema changes.
 
-Default file: `SQLITE_DB`, default `caen.db`. `init_db.py` orchestrates CAEN Rev.3, SIRUTA core and
-extended data, exchange rates, public holidays and postal codes. Locality centroids are optional
-and initialized separately. The source definitions are the authoritative schema documentation.
-SQLite has no declared cross-dataset foreign-key relationships in the inspected loaders; matching
-fields such as SIRUTA codes are logical joins performed by query code.
+The repository also contains `caen_spatial.db`, a derived SpatiaLite output produced by
+`scripts/convert_to_spatialite.py`. It is not the API-configured SQLite database. Full introspection
+of its SpatiaLite virtual tables requires the matching extension modules; the standard read-only
+exporter fails clearly if this file is explicitly passed and does not replace existing JSON on
+failure. Its full schema is therefore not claimed by `sqlite.json`.
 
-| Table(s) | Purpose / relevant shape | Access / population |
+## Purpose and access
+
+| Database | Purpose | Connection/access |
 |---|---|---|
-| `sectiuni`, `diviziuni`, `grupe`, `clase` | All use `TEXT` code PK and non-null `TEXT` name; child tables have non-null `TEXT` parent code FKs (`diviziuni.sectiune_cod`, `grupe.diviziune_cod`, `clase.grupa_cod`). `clase.denumire` is indexed. | CAEN and hierarchy routers; `scripts/init_caen_db.py` rebuilds from CAEN source data. |
-| `caen_v2`, `caen_corespondenta` | `caen_v2`: text code PK and non-null text name. Correspondence: autoincrement integer PK; nullable Rev.2 text FK; required Rev.3 text FK; required text type constrained to the six declared correspondence values. Indexes on both code columns. | `routers/caen.py`; `scripts/init_caen_v2_db.py` rebuilds from its input files. |
-| `judete`, `localitati` | `judete`: integer PK `cod_judet`, non-null text `denumire`. `localitati`: integer PK `cod_siruta`, text names, integer `tip_cod`, text `tip_abrev`/`tip_denumire`, integer county FK. | `routers/siruta.py`, postal loader county lookup; `scripts/init_siruta_db.py`. Indexes support names, county and type. |
-| `regiuni`, `localitati_componente` | `regiuni`: integer PK, text name, unique text NUTS2. Components: integer SIRUTA PK, text names, integer type, parent SIRUTA and county integer FKs. `judete` is extended with region FK, text abbreviation and SIRUTA county code. | SIRUTA endpoints; extended phase of `scripts/init_siruta_db.py`. |
-| `localitati_geo` | Integer `gid` PK; required text name/normalized name/county/normalized county; optional text national level/code, real latitude/longitude and integer SIRUTA code. R-tree table stores coordinate bounding boxes. | `routers/localitati.py`, optional SIRUTA matching; `scripts/init_localitati_geo_db.py`. Indexes on normalized name, county and SIRUTA. |
-| `coduri_postale` | Integer autoincrement PK; required text postal code, normalized county/locality, source and source version; optional integer county/SIRUTA/sector/number-range fields, text raw/normalized address fields and flags. | `routers/coduripostale.py`; `scripts/init_coduri_postale_db.py` replaces table and indexes postal, normalized location/street and SIRUTA fields. |
-| `cursuri_valutare` | Required text date/currency, required real rate, integer multiplier default 1; composite PK `(data, valuta)`. | `routers/schimb.py`; `scripts/init_exchange_db.py` initializes historical years and `update_exchange_db.py` refreshes. Indexes on currency and date. |
-| `zile_libere` | Required text date, weekday, holiday name, legal basis, source; integer weekend flag default 0; optional text notes/source calendar/verification. Composite PK `(data, denumire_sarbatoare)`. | `routers/zilelibere.py`; `scripts/init_zile_libere_db.py`; index on date. |
-| `api_keys` | API key records created by CAEN initialization/key-management code. | `auth.py` validates keys; `manage_keys.py` manages them. Confirm exact operational use against current deployment. |
-| `api_ip_request_counts`, `api_route_request_counts`, `api_recent_requests` | Request-limit/observability records, created idempotently at application startup by `auth.py`. | `auth.py`; independent of domain dataset initialization. |
-| `dataset_provenance` | Import/run source, version, status and row-count metadata. | `scripts/data_sources.py`; written by `scripts/data_pipeline.py`; it does not store the datasets themselves. |
+| SQLite | CAEN, SIRUTA, postal codes, locality centroids, BNR rates, holidays, API keys and request observability. | API handlers receive request-scoped `sqlite3.Connection` values from `api_dependencies.py`; `SQLITE_DB` selects the file (default `caen.db`). `auth.py:get_db()` is a separate context manager used by auth/logging operations. |
+| PostgreSQL | Company records, authorized CAEN codes, imported financial/fiscal data, representatives, and deployment-local datasets. | `DATABASE_URL`; SQLAlchemy engine and session factory in `routers/company_database.py`. `api_dependencies.py` routes `/companii` and `/representatives` to request-scoped sessions. |
 
-The SQLite loaders define columns, types, keys and indexes explicitly. Inspect the corresponding
-`CREATE TABLE` blocks before relying on a particular nullable field or constraint. `init_db.py`
-calls the manifest pipeline, which includes the optional locality-geo loader and company identity
-import; it does not call the CAEN Rev.2 loader. These steps can require PostGIS/ONRC inputs and
-PostgreSQL, so “SQLite initialization” is not operationally SQLite-only.
+`LOCALITIES_DATABASE_URL` is used by `scripts/init_localitati_geo_db.py` to read source PostGIS
+localities; it is not the API's normal read connection. `main.py` attempts `init_postgres()` at
+startup. That routine calls `Base.metadata.create_all`, enables `pg_trgm`, and adds compatibility
+columns/indexes on `companies`; it is runtime schema setup, not a versioned migration framework.
 
-## PostgreSQL
+## Main runtime tables and relationships
 
-Connection: `DATABASE_URL`; fallback in source is a Docker-network URL. SQLAlchemy engine/session
-is in `routers/company_database.py`; models are in `routers/company_models.py`. `init_postgres()`
-calls `Base.metadata.create_all`, enables `pg_trgm` for PostgreSQL, and adds a set of compatibility
-columns/indexes on `companies`. This startup DDL is not a versioned migration system.
+The JSON is the authoritative detailed table/column reference for the inspected databases. Main
+application areas are:
 
-| Table | Keys, relationship and purpose | Index/constraint highlights |
+| Area | SQLite tables | PostgreSQL tables |
 |---|---|---|
-| `companies` | `id` integer PK; required `name` text, `normalized_name` varchar(512), unique `cui` bigint. Identity/registration: `registration_number`, `registration_date`, `euid`, `legal_form`, `country`; address: `county`, `locality`, `street`, `street_number`, `building`, `staircase`, `floor`, `apartment`, `postal_code`, `sector`, `address_extra`; also `website`, `parent_company_country`; geocoding: `latitude`, `longitude`, `geocode_score`, `geocode_status`, `geocoded_at`; status: `is_active`, `stare_verificata_la`, `caen_principal_status`, `caen_principal_verificat_la`; closure observations: `ultima_data_activa_cunoscuta`, `prima_data_inactiva_cunoscuta`, `prima_data_radiata_cunoscuta`, `fereastra_inchidere_tip`; `created_at`, `updated_at`. Types are declared in the model. | Unique CUI; indexes on normalized name, registration number, geocode status, county, locality; runtime initializer adds GIN trigram normalized-name index and CAEN-principal status index. |
-| `company_caen_codes` | FK `company_id → companies.id` with cascade; authorized CAEN code/version and principal flag. | Unique `(company_id, caen_code)`; indexes company and code. |
-| `company_financials` | FK `company_id → companies.id` with cascade; `an`, `sursa`, `caen`; bigint nullable indicators: `cifra_afaceri`, `venituri_totale`, `cheltuieli_totale`, `profit_brut`, `profit_net`, `capitaluri_total`, `capital_social`, `active_imobilizate_total`, `active_circulante_total`, `stocuri`, `creante`, `casa_conturi`, `datorii`, `provizioane`, `patrimoniul_public`, `patrimoniul_regiei`, `numar_salariati`; timestamps. | Unique `(company_id, an)`; indexes company and year. |
-| `company_financial_stats` | Aggregate snapshot keyed operationally by year, field, county and CAEN; nullable county/CAEN mean broader groups. | Lookup index `(an, camp, judet, caen)`; model does not declare a unique constraint for that logical key. |
-| `company_fiscal_info` | One-to-one FK to company with cascade; `tva_platitor`, fiscal registration/deregistration dates, fiscal status/date, phone/fax, fiscal locality/county/street/number/details/postal code, raw indicator flags and update timestamp. | Unique `company_id` plus explicit unique index. |
-| `company_representatives` | FK to company with cascade; inferred `person_identifier`, required `nume`, `calitate`, birth date/locality/county/country and residence locality/county/country. | Unique `(company_id, nume, calitate)`; company/person/name indexes; import script creates GIN trigram name and lower(role) indexes. |
+| CAEN | `sectiuni`, `diviziuni`, `grupe`, `clase`, `caen_v2`, `caen_corespondenta` | `company_caen_codes` |
+| Localities and postal codes | `judete`, `localitati`, `regiuni`, `localitati_componente`, `localitati_geo`, `localitati_geo_rtree`, `coduri_postale` | `localities` plus other deployment-specific locality/population tables |
+| Financial and companies | — | `companies`, `company_financials`, `company_financial_stats`, `company_fiscal_info` |
+| Representatives | — | `company_representatives` |
+| Exchange rates and holidays | `cursuri_valutare`, `zile_libere` | — |
+| Keys, observability and auxiliary data | `api_keys`, `api_ip_request_counts`, `api_route_request_counts`, `api_recent_requests`, plus runtime-only legacy tables | other tables/views in `public` and `tema2026`, listed in JSON |
 
-Types are declared by SQLAlchemy in `company_models.py`: identifiers use integer/bigint, dates use
-`Date`, timestamps use timezone-aware `DateTime`, boolean status uses `Boolean`, geographic values
-and averages use `Float`, bounded strings use `String(n)`, and free text uses `Text`. Nullable
-annotations/defaults in the model are the source-level contract, not proof of deployed DDL.
+```mermaid
+erDiagram
+  sectiuni ||--o{ diviziuni : contains
+  diviziuni ||--o{ grupe : contains
+  grupe ||--o{ clase : contains
+  caen_v2 ||--o{ caen_corespondenta : maps
+  clase ||--o{ caen_corespondenta : maps
+  judete ||--o{ localitati : contains
+  localitati ||--o{ localitati_componente : contains
+  judete ||--o{ localitati_componente : contains
+```
 
-### Relationships and access
+The CAEN and SIRUTA foreign keys above are declared in the inspected SQLite schema. Some joins,
+such as postal-code or geo-to-SIRUTA matches, are logical field matches rather than foreign keys.
+SQLite foreign-key declarations are connection-enforced: the inspection connection reported
+`foreign_keys=OFF`; do not assume every API connection enables enforcement.
 
 ```mermaid
 erDiagram
@@ -65,19 +72,90 @@ erDiagram
   companies ||--o{ company_financials : reports
   companies ||--o| company_fiscal_info : fiscal_profile
   companies ||--o{ company_representatives : represented_by
-  company_financial_stats }o..o{ company_financials : aggregates
 ```
 
-The last link is conceptual only: stats rows aggregate by dimensions and have no FK. Company
-routes use `Company`, CAEN, financial, fiscal-info and representative models. Import/update scripts
-target the same tables. SQLite and PostgreSQL do not share foreign keys.
+Those PostgreSQL FKs are present at runtime and cascade on company deletion. `company_financial_stats`
+is an aggregate snapshot with no FK to financial rows. Its lookup index is not a unique constraint.
 
-## Schema risks to check at runtime
+## Indexes and query considerations
 
-- `init_postgres()` can add columns and indexes on startup; it does not remove obsolete objects.
-- Some indexes are created by the representative importer and may be absent until that operation
-  has run.
-- `company_financial_stats` has a lookup index but no model-level unique constraint, so refresh
-  behavior must be checked before manual writes.
-- Existing SQLite files may have tables from optional loaders or older schema versions. Do not
-  infer they match a fresh initialization without checking `sqlite_master` and PRAGMA metadata.
+The full index definitions, methods, uniqueness, validity and SQLite partial-index details are in
+the JSON files. Important paths include SQLite locality/name, postal, date and CAEN indexes;
+PostgreSQL company CUI, county/locality, geocode-state and trigram name search; financial company
+and year indexes; and representative trigram-name and lower(role) indexes. Large financial
+aggregations can be slow; `company_financial_stats` is the precomputed path for national,
+county-only and CAEN-only scopes. See [`DATA_PIPELINE.md`](DATA_PIPELINE.md) and
+[`DECISIONS.md`](DECISIONS.md).
+
+## Runtime schema versus source declarations
+
+### PostgreSQL
+
+- All six SQLAlchemy model tables exist in runtime `public`: `companies`, `company_caen_codes`,
+  `company_financials`, `company_financial_stats`, `company_fiscal_info`, and
+  `company_representatives`.
+- Runtime `company_representatives` has a `normalized_name` column and its B-tree index; the
+  current `CompanyRepresentative` model does not declare either. This is a verified model/runtime
+  mismatch. Search implementation and importer behavior should be checked before changing it.
+- Runtime `companies` has `idx_companies_county_locality` and partial
+  `idx_companies_geocode_pending`; the model/initializer also declare different or additional
+  indexes. In particular, the model declares B-tree `ix_companies_normalized_name`, while runtime
+  has GIN `ix_companies_normalized_name_trgm` and no index with the B-tree model name.
+- `company_fiscal_info` has the model's unique `company_id` constraint and a separate unique
+  `ix_company_fiscal_info_company_id` index, so the runtime has redundant uniqueness enforcement.
+- Runtime also contains public backup tables `companies_bk` and `companies_bk2709`, locality and
+  population/statistics/export tables, and spatial catalog views/tables. The separate `tema2026`
+  schema contains project-local analytical tables. They have no corresponding models in
+  `company_models.py`; their ownership/lifecycle is not established by this API source.
+- Runtime catalog details are visible in JSON. No automatic correction is made here; do not infer
+  whether an extra table/index is safe to remove.
+
+### SQLite
+
+- Runtime `caen.db` contains `api_daily_stats` and `api_request_logs`, which are not created by
+  current `auth.py`. Current source creates `api_ip_request_counts`, `api_route_request_counts`,
+  and `api_recent_requests`; the latter three are present at runtime.
+- `scripts/data_sources.py` defines `dataset_provenance`, but it is absent from the inspected
+  `caen.db`. The source pipeline creates it when `run_pipeline()` runs; its absence means that
+  initialization was not reflected in this file at inspection time (or a different DB file was
+  used by that run).
+- Runtime has `caen_v2` and `caen_corespondenta` although `init_db.py` does not invoke
+  `init_caen_v2_db.py`; that loader is a separate operation.
+- SQLite declarations are not SQLAlchemy models. Compare runtime catalog entries to the relevant
+  `scripts/init_*` and `auth.py` definitions before modifying them.
+
+### Relationships not enforced by the database
+
+Treat the FKs in JSON as enforced only where the database reports them. Application-level joins
+across SQLite and PostgreSQL are never cross-database FKs. `company_financial_stats` has logical
+aggregate dimensions but no FK. Locality and postal matches are often based on codes/names without
+declared constraints.
+
+## Initialization and schema generation
+
+- SQLite source loaders live under `scripts/init_*`; `init_db.py` runs
+  `scripts.data_pipeline.run_pipeline()`. Some loaders drop/recreate tables. Do not run these as
+  part of schema inspection. Runtime app SQLite path uses `SQLITE_DB`; the pipeline's default path
+  and Compose's `DB_PATH` differ, so verify paths before any initialization.
+- PostgreSQL models and startup DDL are in `routers/company_models.py` and
+  `routers/company_database.py`. `scripts/update_company_representatives.py` is an additional
+  additive schema/backfill operation; the representative importer creates search indexes.
+- Regenerate both canonical JSON files with `python scripts/export_database_schemas.py` from a
+  configured project environment. It uses `SQLITE_DB` and `DATABASE_URL` from process environment
+  or `.env`, accepts repeated `--sqlite PATH` for explicit SQLite targets, uses SQLite read-only
+  URI mode and a PostgreSQL read-only transaction, and writes nothing until both inspections
+  succeed. It does not import rows or run DDL. It requires the already-declared `psycopg` package.
+- `--sqlite caen.db --sqlite caen_spatial.db` fails if the SpatiaLite virtual-table modules
+  needed for full introspection are unavailable. Existing output files are preserved on failure.
+
+## Limitations
+
+- PostgreSQL catalog visibility is limited to objects visible to the configured role. Only the
+  `DATABASE_URL` database was inspected; the separate PostGIS source database configured through
+  `LOCALITIES_DATABASE_URL` was not inspected.
+- The runtime PostgreSQL snapshot includes application and deployment-local objects. JSON records
+  their structure but does not establish which team/component owns every auxiliary table.
+- `caen_spatial.db` is a detected secondary file, but its full virtual-table schema was not
+  exported. The canonical `sqlite.json` describes the configured API SQLite file `caen.db`.
+- Schema artifacts are point-in-time snapshots. Verify the target database again before structural
+  changes; never infer production schema from these local files alone.
