@@ -169,7 +169,7 @@ def iter_source_rows(path: Path) -> Iterator[dict[str, str]]:
             return
         delimiter = "^" if first_line.count("^") >= first_line.count("|") else "|"
         handle.seek(0)
-        reader = csv.reader(handle, delimiter=delimiter)
+        reader = csv.reader(handle, delimiter=delimiter, quoting=csv.QUOTE_NONE)
         first_row = next(reader)
         normalized = [cell.strip() for cell in first_row]
 

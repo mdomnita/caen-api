@@ -182,3 +182,42 @@ def test_read_batches_keeps_literal_quotes_in_company_name(tmp_path: Path) -> No
     assert stats.errors == 0
     assert stats.duplicates == 0
     assert batch[0]["name"] == 'CRISTEA R. DUMITRU "DEPANAREA SI INTRETINEREA APARATURII RADIO-TV." PF'
+
+
+def test_row_to_payload_trims_fields_to_model_limits() -> None:
+    from scripts.import_companies import _row_to_payload
+
+    row = {
+        "DENUMIRE": "A" * 800,
+        "CUI": "123",
+        "COD_INMATRICULARE": "J" * 100,
+        "DATA_INMATRICULARE": "17/11/2021",
+        "EUID": "E" * 200,
+        "FORMA_JURIDICA": "L" * 100,
+        "ADR_TARA": "T" * 200,
+        "ADR_JUDET": "J" * 200,
+        "ADR_LOCALITATE": "O" * 400,
+        "ADR_DEN_STRADA": "S" * 400,
+        "ADR_NR_STRADA": "N" * 100,
+        "ADR_BLOC": "B" * 100,
+        "ADR_SCARA": "C" * 100,
+        "ADR_ETAJ": "F" * 100,
+        "ADR_APARTAMENT": "A" * 100,
+        "ADR_COD_POSTAL": "P" * 100,
+        "ADR_SECTOR": "X" * 100,
+        "ADR_COMPLETARE": "EXTRA" * 1000,
+        "WEB": "W" * 400,
+        "TARA_FIRMA_MAMA": "M" * 200,
+    }
+
+    payload = _row_to_payload(row)
+
+    assert payload is not None
+    assert len(payload["normalized_name"]) == 512
+    assert len(payload["registration_number"]) == 64
+    assert len(payload["euid"]) == 128
+    assert len(payload["locality"]) == 255
+    assert len(payload["street"]) == 255
+    assert len(payload["postal_code"]) == 32
+    assert len(payload["website"]) == 255
+    assert payload["address_extra"] == "EXTRA" * 1000

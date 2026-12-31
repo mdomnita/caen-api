@@ -50,6 +50,26 @@ NOT_OPERATING_STARE = {
     "1144", "1145", "1151", "1152", "1153",
 }
 
+STRING_FIELD_MAX_LENGTHS = {
+    "normalized_name": 512,
+    "registration_number": 64,
+    "euid": 128,
+    "legal_form": 64,
+    "country": 128,
+    "county": 128,
+    "locality": 255,
+    "street": 255,
+    "street_number": 64,
+    "building": 64,
+    "staircase": 64,
+    "floor": 64,
+    "apartment": 64,
+    "postal_code": 32,
+    "sector": 32,
+    "website": 255,
+    "parent_company_country": 128,
+}
+
 
 def _extract_snapshot_date(file_path: Path) -> date | None:
     for text in (file_path.stem, file_path.parent.name):
@@ -71,6 +91,12 @@ def _first_present_value(row: dict[str, str], *keys: str) -> str | None:
         if value is not None:
             return value
     return None
+
+
+def _trim_to_max_length(value: str | None, max_length: int) -> str | None:
+    if value is None:
+        return None
+    return value[:max_length]
 
 
 def _derive_status_fields(status_codes_raw: str | None, observed_at: date | None) -> dict:
@@ -127,25 +153,68 @@ def _row_to_payload(row: dict[str, str], observed_at: date | None = None) -> dic
 
     payload = {
         "name": name,
-        "normalized_name": normalize_company_name(name),
-        "cui": cui,
-        "registration_number": clean_text(row.get(SOURCE_COLUMNS["registration_number"])),
-        "registration_date": parse_ro_date(row.get(SOURCE_COLUMNS["registration_date"])),
-        "euid": clean_text(row.get(SOURCE_COLUMNS["euid"])),
-        "legal_form": clean_text(row.get(SOURCE_COLUMNS["legal_form"])),
-        "country": clean_text(row.get(SOURCE_COLUMNS["country"])),
-        "county": clean_text(_first_present_value(row, SOURCE_COLUMNS["county"], "JUDET")),
-        "locality": clean_text(_first_present_value(row, SOURCE_COLUMNS["locality"], "LOCALITATE")),
-        "street": clean_text(row.get(SOURCE_COLUMNS["street"])),
-        "street_number": clean_text(
-            _first_present_value(row, SOURCE_COLUMNS["street_number"], "ADR_DEN_NR_STRADA")
+        "normalized_name": _trim_to_max_length(
+            normalize_company_name(name), STRING_FIELD_MAX_LENGTHS["normalized_name"]
         ),
-        "building": clean_text(row.get(SOURCE_COLUMNS["building"])),
-        "staircase": clean_text(row.get(SOURCE_COLUMNS["staircase"])),
-        "floor": clean_text(row.get(SOURCE_COLUMNS["floor"])),
-        "apartment": clean_text(row.get(SOURCE_COLUMNS["apartment"])),
-        "postal_code": clean_text(row.get(SOURCE_COLUMNS["postal_code"])),
-        "sector": clean_text(row.get(SOURCE_COLUMNS["sector"])),
+        "cui": cui,
+        "registration_number": _trim_to_max_length(
+            clean_text(row.get(SOURCE_COLUMNS["registration_number"])),
+            STRING_FIELD_MAX_LENGTHS["registration_number"],
+        ),
+        "registration_date": parse_ro_date(row.get(SOURCE_COLUMNS["registration_date"])),
+        "euid": _trim_to_max_length(
+            clean_text(row.get(SOURCE_COLUMNS["euid"])), STRING_FIELD_MAX_LENGTHS["euid"]
+        ),
+        "legal_form": _trim_to_max_length(
+            clean_text(row.get(SOURCE_COLUMNS["legal_form"])),
+            STRING_FIELD_MAX_LENGTHS["legal_form"],
+        ),
+        "country": _trim_to_max_length(
+            clean_text(row.get(SOURCE_COLUMNS["country"])),
+            STRING_FIELD_MAX_LENGTHS["country"],
+        ),
+        "county": _trim_to_max_length(
+            clean_text(_first_present_value(row, SOURCE_COLUMNS["county"], "JUDET")),
+            STRING_FIELD_MAX_LENGTHS["county"],
+        ),
+        "locality": _trim_to_max_length(
+            clean_text(_first_present_value(row, SOURCE_COLUMNS["locality"], "LOCALITATE")),
+            STRING_FIELD_MAX_LENGTHS["locality"],
+        ),
+        "street": _trim_to_max_length(
+            clean_text(row.get(SOURCE_COLUMNS["street"])),
+            STRING_FIELD_MAX_LENGTHS["street"],
+        ),
+        "street_number": _trim_to_max_length(
+            clean_text(
+                _first_present_value(row, SOURCE_COLUMNS["street_number"], "ADR_DEN_NR_STRADA")
+            ),
+            STRING_FIELD_MAX_LENGTHS["street_number"],
+        ),
+        "building": _trim_to_max_length(
+            clean_text(row.get(SOURCE_COLUMNS["building"])),
+            STRING_FIELD_MAX_LENGTHS["building"],
+        ),
+        "staircase": _trim_to_max_length(
+            clean_text(row.get(SOURCE_COLUMNS["staircase"])),
+            STRING_FIELD_MAX_LENGTHS["staircase"],
+        ),
+        "floor": _trim_to_max_length(
+            clean_text(row.get(SOURCE_COLUMNS["floor"])),
+            STRING_FIELD_MAX_LENGTHS["floor"],
+        ),
+        "apartment": _trim_to_max_length(
+            clean_text(row.get(SOURCE_COLUMNS["apartment"])),
+            STRING_FIELD_MAX_LENGTHS["apartment"],
+        ),
+        "postal_code": _trim_to_max_length(
+            clean_text(row.get(SOURCE_COLUMNS["postal_code"])),
+            STRING_FIELD_MAX_LENGTHS["postal_code"],
+        ),
+        "sector": _trim_to_max_length(
+            clean_text(row.get(SOURCE_COLUMNS["sector"])),
+            STRING_FIELD_MAX_LENGTHS["sector"],
+        ),
         "address_extra": clean_text(
             _first_present_value(
                 row,
@@ -154,8 +223,14 @@ def _row_to_payload(row: dict[str, str], observed_at: date | None = None) -> dic
                 "ADRESA",
             )
         ),
-        "website": clean_text(row.get(SOURCE_COLUMNS["website"])),
-        "parent_company_country": clean_text(row.get(SOURCE_COLUMNS["parent_company_country"])),
+        "website": _trim_to_max_length(
+            clean_text(row.get(SOURCE_COLUMNS["website"])),
+            STRING_FIELD_MAX_LENGTHS["website"],
+        ),
+        "parent_company_country": _trim_to_max_length(
+            clean_text(row.get(SOURCE_COLUMNS["parent_company_country"])),
+            STRING_FIELD_MAX_LENGTHS["parent_company_country"],
+        ),
     }
     payload.update(_derive_status_fields(row.get(SOURCE_COLUMNS["status_codes"]), observed_at))
     return payload
@@ -195,7 +270,7 @@ def _read_batches(file_path: Path, batch_size: int, observed_at: date | None = N
     delimiter = _detect_delimiter(file_path)
 
     with file_path.open("r", encoding="utf-8-sig", newline="") as handle:
-        reader = csv.DictReader(handle, delimiter=delimiter)
+        reader = csv.DictReader(handle, delimiter=delimiter, quoting=csv.QUOTE_NONE)
         for row in reader:
             raw_batch.append(row)
             if len(raw_batch) >= batch_size:
