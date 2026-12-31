@@ -6,7 +6,7 @@ uvicorn[standard]
 pytest
 httpx
 sqlalchemy
-psycopg2
+psycopg2-binary
 psycopg[binary]
 dbfread
 openpyxl
