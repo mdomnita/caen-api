@@ -1,5 +1,15 @@
 # Agent Guidelines for caen-api
 
+## AI Project Documentation
+
+- Before substantial work, read [`.ai/PROJECT.md`](.ai/PROJECT.md), then consult the relevant
+  architecture, database, pipeline, API, conventions, or decisions document.
+- Before substantial modifications, write a brief implementation plan and identify affected files.
+- Run checks or tests appropriate to the change and report what ran and its result. Do not claim
+  checks were run when they were only inspected.
+- Update the relevant `.ai/` documentation when architecture or externally visible behaviour changes.
+- Finish with a concise report of modifications and test/check results.
+
 ## Multi-Agent Environment
 
 This project is actively developed by **multiple AI agents** (Claude Code, Cursor, Antigravity) working
