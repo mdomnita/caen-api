@@ -2,11 +2,11 @@
 
 Instructions for Claude Code when working in this repository.
 
-For substantial work, start with [`.ai/PROJECT.md`](.ai/PROJECT.md) and read the relevant `.ai/`
-architecture, database, pipeline, API, conventions, or decisions document. Plan substantial
-changes before editing; run appropriate checks and report exact results; update `.ai/` docs when
-architecture or behaviour changes; and finish with a modification and check summary. `AGENTS.md`
-remains authoritative for repository-wide coordination constraints.
+Read [`AGENTS.md`](AGENTS.md) before changes; it is authoritative for repository-wide coordination
+constraints. For non-trivial development, follow [`.ai/WORKFLOW.md`](.ai/WORKFLOW.md): start with
+`.ai/PROJECT.md`, then consult the component-specific docs listed there. Inspect implementation
+and actual database schema when documentation differs, and report any runtime schema that could
+not be verified. Keep this workflow consistent with the existing conventions below.
 
 ---
 

@@ -2,13 +2,13 @@
 
 ## AI Project Documentation
 
-- Before substantial work, read [`.ai/PROJECT.md`](.ai/PROJECT.md), then consult the relevant
-  architecture, database, pipeline, API, conventions, or decisions document.
-- Before substantial modifications, write a brief implementation plan and identify affected files.
-- Run checks or tests appropriate to the change and report what ran and its result. Do not claim
-  checks were run when they were only inspected.
-- Update the relevant `.ai/` documentation when architecture or externally visible behaviour changes.
-- Finish with a concise report of modifications and test/check results.
+- For non-trivial development work, follow [`.ai/WORKFLOW.md`](.ai/WORKFLOW.md). Start with
+  [`.ai/PROJECT.md`](.ai/PROJECT.md), then read the component-specific docs listed in the workflow.
+- When documentation and implementation disagree, inspect the implementation. Treat source code
+  and, for database work, the actual target database schema as authoritative; if the database is
+  unavailable, state what remains unverified instead of assuming model declarations are deployed.
+- Keep this file's coordination and non-conflict rules in force. `.ai/` documents explain project
+  behavior but do not override these instructions.
 
 ## Multi-Agent Environment
 
